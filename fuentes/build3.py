@@ -89,6 +89,8 @@ for U,P in ((U_E,P_E),(U_F,P_F)):
 EX=[5]*10
 for ui,u in enumerate(U_E): assert sum(1 for l in u["L"] for q in l["q"] if "o" in q)>=EX[ui]
 
+from mcconv import convert
+for _U in (U_F,U_T,U_E): convert(_U)
 MODS=[
  {"id":"fund","v":2,"n":"Fundamentos","ic":"1","lv":"Empieza aquí","c":"#7ee2a8","d":"Ahorro, presupuesto, inflación, interés compuesto, deudas, bancos e inversión básica.",
   "h":"Tus <span>finanzas</span> desde cero","lead":"Lo que nadie te enseña en el colegio: controlar tu dinero, entender la inflación y el interés compuesto, usar bien la deuda y dar tus primeros pasos como inversor.",

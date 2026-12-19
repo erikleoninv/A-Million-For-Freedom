@@ -209,5 +209,6 @@ R('$("start").addEventListener("click",()=>show("hub"));','$("start").addEventLi
 R('$("verd").textContent=G.kind==="boss"&&r>=.8?"¡Corona!":G.kind==="exam"?(r>=.7?"¡Aprobado!":"Suspenso"):m[1];',
   '{let v=G.kind==="boss"&&r>=.8?"¡Corona!":G.kind==="exam"?(r>=.7?"¡Aprobado!":"Suspenso"):m[1];if(ST.name&&(v==="¡Corona!"||v==="¡Aprobado!"||(v==="¡Pleno!"&&G.kind==="lesson")))v=v.slice(0,-1)+", "+ST.name+"!";$("verd").textContent=v}')
 
+exec(open('/home/claude/build/add_ux.py',encoding='utf-8').read())
 open('/home/claude/build/app.html','w',encoding='utf-8').write(s)
 print("ok",len(s))
