@@ -16,3 +16,12 @@ $("bakcopy").addEventListener("click",()=>{const t=$("bakout");t.select();try{na
 $("bakgo").addEventListener("click",()=>{let o;try{o=b64d($("bakin").value)}catch(e){o=null}if(!o||typeof o.m!=="object"){$("bakmsg").textContent="El código no es válido.";return}const g=$("bakgo");if(!g.dataset.s){g.dataset.s=1;g.textContent="¿Seguro? Sustituye tu progreso actual. Pulsa otra vez";return}delete g.dataset.s;g.textContent="Restaurar";MODS.forEach(m=>{o.m[m.id]=Object.assign({done:{},crown:{},fal:[]},o.m[m.id]||{},{v:m.v||1})});Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,o);save();$("bakmsg").textContent="Progreso restaurado.";hub()});
 $("start").addEventListener("""
 R('\n$("start").addEventListener(', JS)
+
+# Fondo y paleta inspirados en la cabecera de Twitter de Erik (azul marino, gráfico tenue)
+R(':root{color-scheme:light dark;--bg:light-dark(#fffdf7,#15131f);--ink:light-dark(#1d1a2e,#f3f0ff);--mut:light-dark(#615c78,#aaa4c4);--card:light-dark(#fff,#211e30);--line:light-dark(#1d1a2e,#0a0912);',
+  ':root{color-scheme:light dark;--bg:light-dark(#f3f6fb,#0a1628);--ink:light-dark(#0f1f3a,#eef3fb);--mut:light-dark(#566985,#9fb3d1);--card:light-dark(#fff,#112443);--line:light-dark(#0f1f3a,#050c18);--grid:light-dark(rgba(30,70,140,.06),rgba(120,170,255,.05));--chart:light-dark(rgba(40,110,220,.13),rgba(110,175,255,.16));')
+_line = "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 400' preserveAspectRatio='none'%3E%3Cpath d='M0 330 L60 300 L110 318 L170 270 L220 290 L280 240 L330 262 L390 210 L440 228 L500 180 L560 196 L610 150 L670 170 L730 120 L780 138 L840 95 L900 110 L1000 60' fill='none' stroke='black' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 390 C250 380 450 300 650 230 S900 150 1000 140' fill='none' stroke='black' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"
+R('background-image:radial-gradient(light-dark(#e9e4ff,#272238) 1.5px,transparent 1.5px);background-size:22px 22px}',
+  'background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed}\n'
+  'body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:45vh;z-index:-1;pointer-events:none;background:var(--chart);'
+  '-webkit-mask:url("data:image/svg+xml,'+_line+'") center/100% 100% no-repeat;mask:url("data:image/svg+xml,'+_line+'") center/100% 100% no-repeat}')
