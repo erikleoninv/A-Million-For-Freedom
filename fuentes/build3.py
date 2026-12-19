@@ -91,6 +91,15 @@ for ui,u in enumerate(U_E): assert sum(1 for l in u["L"] for q in l["q"] if "o" 
 
 from mcconv import convert
 for _U in (U_F,U_T,U_E): convert(_U)
+import importlib
+def apply_fix(U,modname):
+    try: F=importlib.import_module(modname).FIX
+    except ModuleNotFoundError: return
+    for k,v in F.items():
+        ui,li,qi=map(int,k.split(".")); q=U[ui]["L"][li]["q"][qi]
+        assert "o" in q and len(v)==3 and len({q["o"][0],*v})==4,(modname,k)
+        q["o"]=[q["o"][0]]+v
+apply_fix(U_F,"fix_fund"); apply_fix(U_T,"fix_trading"); apply_fix(U_E,"fix_efa")
 MODS=[
  {"id":"fund","v":2,"n":"Fundamentos","ic":"1","lv":"Empieza aquí","c":"#7ee2a8","d":"Ahorro, presupuesto, inflación, interés compuesto, deudas, bancos e inversión básica.",
   "h":"Tus <span>finanzas</span> desde cero","lead":"Lo que nadie te enseña en el colegio: controlar tu dinero, entender la inflación y el interés compuesto, usar bien la deuda y dar tus primeros pasos como inversor.",
