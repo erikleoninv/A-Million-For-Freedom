@@ -8,6 +8,7 @@ with contextlib.redirect_stdout(io.StringIO()):
     from glossary import GL
     import build
 P_T, QT, COL_T = build.P, build.QT, build.COL
+from quotes import QT
 U_T=[]
 for ui,(name,easy,med,hard) in enumerate(TMODS):
     bank={"e":easy,"m":med,"h":hard}; L=[]
