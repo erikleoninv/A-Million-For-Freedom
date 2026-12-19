@@ -76,3 +76,16 @@ function achBox(){const got=ST.ach||{},n=ACH.filter(([k])=>got[k]).length;
     $("falgo").disabled=!d}}}
 """
 R('\n$("start").addEventListener(', JS2 + '\n$("start").addEventListener(')
+
+# --- «Continuar» dentro de cada módulo, no en la pantalla principal
+R('<button id="cont" class="chunk" type="button" style="display:none"><small id="contk"></small><strong id="contt"></strong></button>\n<button id="reto"','<button id="reto"')
+R('<small id="lvsub" style="font-weight:700;color:var(--mut)"></small></div>\n<div class="big">',
+  '<small id="lvsub" style="font-weight:700;color:var(--mut)"></small></div>\n<button id="cont" class="chunk" type="button" style="display:none"><small id="contk"></small><strong id="contt"></strong></button>\n<div class="big">')
+R('border-left:10px solid var(--y)}','background:linear-gradient(90deg,var(--y) 10px,var(--card) 10px)}')
+JS3 = r"""
+contBtn=function(){};
+{const _m=menu;menu=function(){_m();const n=nextLes(MD),started=Object.keys(S.done).length>0;
+  if(n){$("contk").textContent=started?"Continuar donde lo dejaste":"Empezar el módulo";$("contt").textContent=`Unidad ${n[0]+1} · ${MD.U[n[0]].L[n[1]].n}`;$("cont").dataset.c=`${MD.id}|${n[0]}|${n[1]}`;$("cont").style.display=""}
+  else $("cont").style.display="none"}}
+"""
+R('\n$("start").addEventListener(', JS3 + '\n$("start").addEventListener(')

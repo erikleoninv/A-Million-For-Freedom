@@ -109,7 +109,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 </style>
 <style>
-#reto{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:start;background:var(--card);color:var(--ink);padding:14px 20px;margin-bottom:18px;border-left:10px solid var(--y)}
+#reto{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:start;background:var(--card);color:var(--ink);padding:14px 20px;margin-bottom:18px;background:linear-gradient(90deg,var(--y) 10px,var(--card) 10px)}
 #reto small{font-weight:800;font-size:13px;color:var(--mut)}#reto strong{font:700 20px Fredoka,sans-serif}#retos{font-weight:700;font-size:13px;color:var(--mut)}
 #ach{background:var(--card);padding:16px 18px;margin:18px 0 10px}#ach h3{margin:0 0 10px;font:700 20px Fredoka,sans-serif}
 #ach .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
@@ -122,7 +122,6 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <h1 class="h">De cero a <span>experto</span> en finanzas</h1>
 <p class="lead">Tres módulos con el mismo método: aprendes con tarjetas, lo pones a prueba y cada lección superada abre la siguiente. Empieza por Fundamentos si partes de cero.</p>
 <div class="lvlbox chunk"><b id="gname"></b><div class="bar"><i id="gbar"></i></div><small id="gsub" style="font-weight:700;color:var(--mut)"></small></div>
-<button id="cont" class="chunk" type="button" style="display:none"><small id="contk"></small><strong id="contt"></strong></button>
 <button id="reto" class="chunk" type="button"><small id="retok">Reto del día</small><strong id="retot">5 preguntas variadas</strong><span id="retos"></span></button>
 <div class="mods" id="mods"></div>
 <div id="ach" class="chunk"></div>
@@ -135,6 +134,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <h1 class="h" id="mtitle"></h1>
 <p class="lead" id="mlead"></p>
 <div class="lvlbox chunk"><b id="lvname"></b><div class="bar"><i id="lvbar"></i></div><small id="lvsub" style="font-weight:700;color:var(--mut)"></small></div>
+<button id="cont" class="chunk" type="button" style="display:none"><small id="contk"></small><strong id="contt"></strong></button>
 <div class="big">
 <button class="chunk" type="button" data-go="path" style="--bc:#a8b8ff"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 38V12l14-8 14 8v26" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M16 38V24h12v14" fill="#ffd23f" stroke="#1d1a2e" stroke-width="3"/></svg><strong>Teoría</strong><small id="mtsub"></small></button>
 <button class="chunk" type="button" data-go="prac" id="bprac" style="--bc:#8ccfff"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="4" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M12 18v12M20 14v10M28 20v10" stroke="#1d1a2e" stroke-width="3"/><rect x="9" y="21" width="6" height="6" fill="#1fb86a" stroke="#1d1a2e" stroke-width="2"/><rect x="25" y="22" width="6" height="6" fill="#ff5d5d" stroke="#1d1a2e" stroke-width="2"/></svg><strong>Práctica</strong><small id="prsub"></small></button>
@@ -731,6 +731,11 @@ function achBox(){const got=ST.ach||{},n=ACH.filter(([k])=>got[k]).length;
   if(n){$("falh").textContent=d?`Tienes ${d} pregunta${d>1?"s":""} para hoy`:"Todo repasado por hoy";
     $("fall").textContent=(d?"Rondas de hasta 10 preguntas. Si aciertas, la pregunta vuelve a 1, 3 y 7 días; tras el último acierto sale de la lista. Si fallas, empieza de nuevo.":"Vuelve otro día: las preguntas acertadas reaparecen a 1, 3 y 7 días para que no se olviden.")+(w?` Programadas para más adelante: ${w}.`:"");
     $("falgo").disabled=!d}}}
+
+contBtn=function(){};
+{const _m=menu;menu=function(){_m();const n=nextLes(MD),started=Object.keys(S.done).length>0;
+  if(n){$("contk").textContent=started?"Continuar donde lo dejaste":"Empezar el módulo";$("contt").textContent=`Unidad ${n[0]+1} · ${MD.U[n[0]].L[n[1]].n}`;$("cont").dataset.c=`${MD.id}|${n[0]}|${n[1]}`;$("cont").style.display=""}
+  else $("cont").style.display="none"}}
 
 $("start").addEventListener("click",()=>show(ST.name||ST.noname?"hub":"name"));
 $("nform").addEventListener("submit",e=>{e.preventDefault();const v=$("nin").value.trim().slice(0,24);if(!v){$("nin").focus();return}ST.name=v;delete ST.noname;save();show("hub")});
