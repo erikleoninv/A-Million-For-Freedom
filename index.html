@@ -108,12 +108,25 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 @keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 </style>
+<style>
+#reto{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:start;background:var(--card);color:var(--ink);padding:14px 20px;margin-bottom:18px;border-left:10px solid var(--y)}
+#reto small{font-weight:800;font-size:13px;color:var(--mut)}#reto strong{font:700 20px Fredoka,sans-serif}#retos{font-weight:700;font-size:13px;color:var(--mut)}
+#ach{background:var(--card);padding:16px 18px;margin:18px 0 10px}#ach h3{margin:0 0 10px;font:700 20px Fredoka,sans-serif}
+#ach .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+#ach .a{border:2px solid var(--line);border-radius:12px;padding:8px 10px;font-weight:800;font-size:13px;line-height:1.25}#ach .a small{display:block;font-weight:700;color:var(--mut);font-size:12px}#ach .a.off{opacity:.38;border-style:dashed}#ach .a.on{background:color-mix(in srgb,var(--y) 28%,transparent)}
+#datos{font-size:13px;font-weight:700;color:var(--mut);margin:8px 0 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);transition:transform .35s ease;z-index:50;background:var(--y);color:#0f1f3a;border:3px solid #0f1f3a;border-radius:14px;padding:12px 18px;font-weight:800;max-width:min(92vw,420px);box-shadow:0 5px 0 #0f1f3a}#toast.on{transform:translate(-50%,0)}#toast small{display:block;font-weight:700}
+</style>
+<div id="toast" role="status" aria-live="polite"></div>
 <section id="hub">
 <h1 class="h">De cero a <span>experto</span> en finanzas</h1>
 <p class="lead">Tres módulos con el mismo método: aprendes con tarjetas, lo pones a prueba y cada lección superada abre la siguiente. Empieza por Fundamentos si partes de cero.</p>
 <div class="lvlbox chunk"><b id="gname"></b><div class="bar"><i id="gbar"></i></div><small id="gsub" style="font-weight:700;color:var(--mut)"></small></div>
 <button id="cont" class="chunk" type="button" style="display:none"><small id="contk"></small><strong id="contt"></strong></button>
+<button id="reto" class="chunk" type="button"><small id="retok">Reto del día</small><strong id="retot">5 preguntas variadas</strong><span id="retos"></span></button>
 <div class="mods" id="mods"></div>
+<div id="ach" class="chunk"></div>
+<p id="datos">Cifras fiscales y normativas revisadas a 2026. Pueden cambiar: contrástalas antes de tomar decisiones.</p>
 <button id="hubname" type="button">Cambiar mi nombre</button> <button id="bak" class="back" type="button" style="margin-top:0">Copia de seguridad del progreso</button>
 <div id="bakbox" class="chunk"><strong class="f" style="font-size:20px">Copia de seguridad</strong><p style="margin:6px 0 0;font-weight:700;color:var(--mut)">Copia este código y guárdalo. Para pasar tu progreso a otro dispositivo o a la app, pégalo abajo y pulsa Restaurar.</p><textarea id="bakout" readonly aria-label="Código de tu progreso"></textarea><div class="row"><button id="bakcopy" type="button" class="chunk">Copiar código</button></div><textarea id="bakin" placeholder="Pega aquí un código de copia de seguridad" aria-label="Pegar código"></textarea><div class="row"><button id="bakgo" type="button" class="chunk">Restaurar</button></div><p id="bakmsg" style="font-weight:800;margin:8px 0 0"></p></div>
 </section>
@@ -125,7 +138,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <div class="big">
 <button class="chunk" type="button" data-go="path" style="--bc:#a8b8ff"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 38V12l14-8 14 8v26" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M16 38V24h12v14" fill="#ffd23f" stroke="#1d1a2e" stroke-width="3"/></svg><strong>Teoría</strong><small id="mtsub"></small></button>
 <button class="chunk" type="button" data-go="prac" id="bprac" style="--bc:#8ccfff"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="4" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M12 18v12M20 14v10M28 20v10" stroke="#1d1a2e" stroke-width="3"/><rect x="9" y="21" width="6" height="6" fill="#1fb86a" stroke="#1d1a2e" stroke-width="2"/><rect x="25" y="22" width="6" height="6" fill="#ff5d5d" stroke="#1d1a2e" stroke-width="2"/></svg><strong>Práctica</strong><small id="prsub"></small></button>
-<button class="chunk" type="button" data-go="fal" style="--bc:#7ee2a8"><span class="badge" id="nfal">0</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M15 15l14 14M29 15L15 29" stroke="#ff5d5d" stroke-width="4" stroke-linecap="round"/></svg><strong>Mis fallos</strong><small>Las preguntas que fallas se guardan aquí. Acierta y desaparecen.</small></button>
+<button class="chunk" type="button" data-go="fal" style="--bc:#7ee2a8"><span class="badge" id="nfal">0</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M15 15l14 14M29 15L15 29" stroke="#ff5d5d" stroke-width="4" stroke-linecap="round"/></svg><strong>Mis fallos</strong><small>Las preguntas que fallas vuelven a 1, 3 y 7 días hasta que las domines.</small></button>
 <button class="chunk" type="button" data-go="exam" id="bexam" style="--bc:#ff8f7a"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="4" width="28" height="36" rx="4" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M14 15l4 4 8-8M14 28h16" stroke="#1d1a2e" stroke-width="3" fill="none"/></svg><strong>Simulacro de examen</strong><small id="exsub"></small></button>
 <button class="chunk" type="button" data-go="glo" id="bglo" style="--bc:#ffb4d9"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="4" width="28" height="36" rx="4" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M14 14h16M14 21h16M14 28h10" stroke="#1d1a2e" stroke-width="3"/></svg><strong>Glosario</strong><small>Los términos del módulo, explicados en una frase y con buscador.</small></button>
 </div>
@@ -319,7 +332,10 @@ function useMod(id){
   BYID={};LES=[];
   U.forEach((u,ui)=>u.L.forEach((l,li)=>{LES.push([ui,li]);l.q.forEach((x,k)=>{const qid=`${ui}.${li}.${k}`;BYID[qid]={...x,id:qid,u:ui}})}));
 }
-const addF=id=>{if(!S.fal.includes(id))S.fal.push(id)},delF=id=>{S.fal=S.fal.filter(x=>x!==id)};
+const FD=s=>s.fd||(s.fd={}),DAY=864e5,GAPS=[1,3,7];
+const addF=id=>{if(!S.fal.includes(id))S.fal.push(id);FD(S)[id]={n:0,t:0}},delF=id=>{S.fal=S.fal.filter(x=>x!==id);delete FD(S)[id]};
+const okF=id=>{const f=FD(S)[id]||{n:0};if(f.n>=GAPS.length)delF(id);else FD(S)[id]={n:f.n+1,t:Date.now()+GAPS[f.n]*DAY}};
+const dueF=(s=S)=>s.fal.filter(id=>!(FD(s)[id]&&FD(s)[id].t>Date.now()));
 const lkey=(u,l)=>`${u}.${l}`;
 const unlocked=k=>k===0||S.done[lkey(...LES[k-1])]>0||S.done[lkey(...LES[k])]>0;
 const RK=["Novato","Aprendiz","Iniciado","Intermedio","Avanzado","Experto"];
@@ -384,7 +400,7 @@ function startBoss(ui){
 }
 function startFal(){
   setC("#7ee2a8");
-  G={kind:"fal",title:"Mis fallos",cards:[],ci:0,items:shuf(S.fal.map(id=>BYID[id])).slice(0,10).map(prep),i:0,first:{},retry:new Set,hints:true,xp:0};G.n=G.items.length;draw();
+  G={kind:"fal",title:"Mis fallos",cards:[],ci:0,items:shuf(dueF().map(id=>BYID[id])).slice(0,10).map(prep),i:0,first:{},retry:new Set,hints:true,xp:0};G.n=G.items.length;draw();
 }
 function startExam(){
   setC("#ff8f7a");
@@ -447,11 +463,11 @@ function check(){
   else{const v=num($("pin").value);if(isNaN(v)){$("pin").focus();return}ok=Math.abs(v-q.r)<=Math.max(Math.abs(q.r)*.01,.5*Math.pow(10,-q.d));$("pin").disabled=true}
   G.done=true;const re=G.retry.has(G.i);
   if(!re&&!(q.id in G.first)){G.first[q.id]=ok;if(ok)G.xp+=G.h.length?5:10}
-  if(BYID[q.id]){if(ok){if(G.kind==="fal")delF(q.id)}else addF(q.id)}
-  if(!ok&&!re&&G.kind!=="fal"&&G.kind!=="boss"&&G.kind!=="exam"){G.items.push(q);G.retry.add(G.items.length-1)}
+  if(q.mid){const s=ST.m[q.mid];if(!ok){if(!s.fal.includes(q.qid))s.fal.push(q.qid);FD(s)[q.qid]={n:0,t:0}}}else if(BYID[q.id]){if(ok){if(G.kind==="fal")okF(q.id)}else addF(q.id)}
+  if(!ok&&!re&&G.kind!=="fal"&&G.kind!=="boss"&&G.kind!=="exam"&&G.kind!=="reto"){G.items.push(q);G.retry.add(G.items.length-1)}
   if(q.o)opts();
   const right=q.o?`Correcta: ${q.op.find(z=>z.ok).x}`:`Resultado: ${fmt(q.r,q.d)}${q.u?" "+q.u:""}`;
-  fbShow(ok,ok?["¡Bien!","¡Correcto!","¡Eso es!"][Math.floor(Math.random()*3)]:"Casi",ok&&q.o?"":right,q.e+(!ok&&!re&&G.kind!=="fal"&&G.kind!=="boss"&&G.kind!=="exam"?" Volverá a salir al final de la lección.":""));
+  fbShow(ok,ok?["¡Bien!","¡Correcto!","¡Eso es!"][Math.floor(Math.random()*3)]:"Casi",ok&&q.o?"":right,q.e+(!ok&&!re&&G.kind!=="fal"&&G.kind!=="boss"&&G.kind!=="exam"&&G.kind!=="reto"?" Volverá a salir al final de la lección.":""));
   $("pact").innerHTML=`<button class="go chunk" type="button" data-p="next">${G.i===G.items.length-1?"Ver resultado":"Continuar"}</button>`;
   $("pact").firstChild.focus({preventScroll:true});
 }
@@ -468,7 +484,7 @@ function finish(){
   }else if(G.kind==="boss"){
     if(r>=.8){S.crown[G.ui]=1;U[G.ui].L.forEach((_,li)=>{const k=lkey(G.ui,li);S.done[k]=Math.max(S.done[k]||0,1)});sub="Corona conseguida: unidad completada."}
     else sub="Para la corona hace falta un 80%. Repasa las lecciones de la unidad y vuelve.";
-  }else if(G.kind==="fal")sub=`Quedan ${S.fal.length} preguntas en tu lista.`;
+  }else if(G.kind==="fal"){const d=dueF().length,w=S.fal.length-d;sub=(d?`Te quedan ${d} para hoy.`:"Nada más para hoy.")+(w?` ${w} volverán más adelante para afianzarlas.`:"")}
   else if(G.kind==="exam")sub=r>=.7?`Aprobado: ${ok} aciertos de ${n}. Las falladas pasan a «Mis fallos».`:`Suspenso: hacían falta ${Math.ceil(n*.7)} aciertos. Mira tu nota por unidad y repasa las más flojas.`;
   if(G.kind==="exam"){const t=U.map(()=>[0,0]);G.items.forEach(q=>{t[q.u][1]++;if(G.first[q.id])t[q.u][0]++});
     $("bymod").innerHTML=`<strong class="f" style="font-size:20px;display:block;margin-bottom:8px">Nota por unidad</strong>`+t.map(([a,b],i)=>{const p=b?a/b:0;return b?`<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,160px) 44px;gap:10px;align-items:center;font-weight:700;font-size:14px;padding:3px 0"><span>${i+1}. ${esc(U[i].n)}</span><span class="bar" style="height:12px"><i style="width:${p*100}%;background:${p>=.7?"var(--ok)":p>=.5?"var(--y)":"var(--ko)"}"></i></span><span>${a}/${b}</span></div>`:""}).join("");
@@ -480,7 +496,7 @@ function finish(){
   const bad=G.items.filter((q,i)=>!G.retry.has(i)&&G.first[q.id]===false);
   $("list").innerHTML=bad.length?`<h3 class="f" style="font-size:22px;margin-bottom:12px">Para repasar</h3>`+bad.map(q=>`<div class="it b"><h3>${esc(q.t)}</h3><p class="ok">${q.o?esc(q.o[0]):`${fmt(q.r,q.d)} ${esc(q.u||"")}`}</p><p class="why">${esc(q.e)}</p></div>`).join(""):"";
   const nx=G.kind==="lesson"&&stars?LES.findIndex(([u,l])=>u===G.ui&&l===G.li)+1:0;
-  const A=G.kind==="lesson"?[nx&&nx<LES.length?["nextles","Siguiente lección"]:null,["path","Volver al camino"],["again","Repetir lección"]].filter(Boolean):G.kind==="boss"?[["path","Volver al camino"],["again","Repetir desafío"]]:G.kind==="calc"?[["again","Otra ronda"],["calc","Otra unidad"]]:G.kind==="exam"?[["again","Otro examen"],["fal","Ir a mis fallos"],["menu","Volver al menú"]]:[S.fal.length?["again","Seguir repasando"]:null,["menu","Volver al menú"]].filter(Boolean);
+  const A=G.kind==="lesson"?[nx&&nx<LES.length?["nextles","Siguiente lección"]:null,["path","Volver al camino"],["again","Repetir lección"]].filter(Boolean):G.kind==="boss"?[["path","Volver al camino"],["again","Repetir desafío"]]:G.kind==="calc"?[["again","Otra ronda"],["calc","Otra unidad"]]:G.kind==="exam"?[["again","Otro examen"],["fal","Ir a mis fallos"],["menu","Volver al menú"]]:[dueF().length?["again","Seguir repasando"]:null,["menu","Volver al menú"]].filter(Boolean);
   $("acts").innerHTML=A.map(([k,t])=>`<button class="chunk" type="button" data-a="${k}">${t}</button>`).join("");
   show("res");if(r>=.7)confetti();
 }
@@ -675,6 +691,47 @@ const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),b64d=s=>JSON
 $("bak").addEventListener("click",()=>{const b=$("bakbox"),v=b.style.display==="block";b.style.display=v?"none":"block";if(!v){$("bakout").value=b64e(ST);$("bakmsg").textContent=""}});
 $("bakcopy").addEventListener("click",()=>{const t=$("bakout");t.select();try{navigator.clipboard.writeText(t.value).then(()=>$("bakmsg").textContent="Código copiado.",()=>$("bakmsg").textContent="Selecciónalo y cópialo a mano.")}catch(e){$("bakmsg").textContent="Selecciónalo y cópialo a mano."}});
 $("bakgo").addEventListener("click",()=>{let o;try{o=b64d($("bakin").value)}catch(e){o=null}if(!o||typeof o.m!=="object"){$("bakmsg").textContent="El código no es válido.";return}const g=$("bakgo");if(!g.dataset.s){g.dataset.s=1;g.textContent="¿Seguro? Sustituye tu progreso actual. Pulsa otra vez";return}delete g.dataset.s;g.textContent="Restaurar";MODS.forEach(m=>{o.m[m.id]=Object.assign({done:{},crown:{},fal:[]},o.m[m.id]||{},{v:m.v||1})});Object.keys(ST).forEach(k=>delete ST[k]);Object.assign(ST,o);save();$("bakmsg").textContent="Progreso restaurado.";hub()});
+// ---------- Reto del día
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const seedR=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
+function retoPool(){const pool=[];MODS.forEach(m=>{const st=ST.m[m.id];m.U.forEach((u,ui)=>u.L.forEach((l,li)=>{if(st.done[`${ui}.${li}`]>0)l.q.forEach((q,k)=>{if(q.o&&!q.g)pool.push([m,ui,li,k])})}))});
+  if(pool.length<5)MODS.forEach(m=>m.U[0].L[0].q.forEach((q,k)=>{if(q.o&&!q.g)pool.push([m,0,0,k])}));return pool}
+function startReto(){
+  if(!S)useMod(ST.last||MODS[0].id);setC("#7cc0ff");
+  const rnd=seedR(today()),pool=retoPool();for(let i=pool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const items=pool.slice(0,5).map(([m,ui,li,k])=>{const qid=`${ui}.${li}.${k}`;return prep({...m.U[ui].L[li].q[k],id:`${m.id}:${qid}`,qid,mid:m.id,u:ui})});
+  G={kind:"reto",title:"Reto del día",cards:[],ci:0,items,i:0,first:{},retry:new Set,hints:false,xp:0};G.n=items.length;draw();
+}
+function retoBtn(){const r=ST.reto,n=ST.nreto||0;
+  if(r&&r.d===today()){$("retot").textContent=`Hecho hoy: ${r.ok} de 5`;$("retos").textContent=`Mañana tendrás uno nuevo · ${n} reto${n===1?"":"s"} completado${n===1?"":"s"}`}
+  else{$("retot").textContent="5 preguntas variadas de lo que ya has estudiado";$("retos").textContent=n?`${n} reto${n===1?"":"s"} completado${n===1?"":"s"}`:"Un par de minutos al día para no olvidar lo aprendido"}}
+$("reto").addEventListener("click",startReto);
+
+// ---------- Logros
+const ACH=[["l1","Primer paso","Supera tu primera lección"],["p1","Pleno","Lección con tres estrellas"],["c1","Coronado","Gana tu primera corona"],["r1","Constancia","Completa un reto del día"],["l25","Con ritmo","25 lecciones superadas"],["r7","Hábito","7 retos del día"],["l75","Imparable","75 lecciones superadas"],["m1","Módulo completo","Termina todas las lecciones de un módulo"],["ex","Aprobado","Aprueba el simulacro EFA"],["l191","A Million for Freedom","Todas las lecciones del juego"]];
+const BIG={m1:1,ex:1,l191:1};
+function achState(){const all=MODS.reduce((a,m)=>a+nDone(m),0),tot=MODS.reduce((a,m)=>a+nLes(m),0),vals=MODS.flatMap(m=>Object.values(ST.m[m.id].done));
+  return {l1:all>=1,p1:vals.some(v=>v>=3),c1:MODS.some(m=>Object.keys(ST.m[m.id].crown).length),r1:(ST.nreto||0)>=1,l25:all>=25,r7:(ST.nreto||0)>=7,l75:all>=75,m1:MODS.some(m=>nDone(m)>=nLes(m)),ex:!!ST.exPass,l191:all>=tot}}
+let toastT=null;
+function toast(h,sub){const t=$("toast");t.innerHTML=`${esc(h)}<small>${esc(sub)}</small>`;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),4200)}
+function achCheck(){const st=achState(),got=ST.ach||(ST.ach={}),nw=ACH.filter(([k])=>st[k]&&!got[k]);nw.forEach(([k])=>got[k]=Date.now());
+  if(nw.length){save();const [k,n,d]=nw[nw.length-1];setTimeout(()=>toast(`Logro: ${n}`,BIG[k]&&ST.name?`¡Enhorabuena, ${ST.name}! ${d}.`:`${d}.`),700)}}
+function achBox(){const got=ST.ach||{},n=ACH.filter(([k])=>got[k]).length;
+  $("ach").innerHTML=`<h3>Logros · ${n} de ${ACH.length}</h3><div class="g">`+ACH.map(([k,t,d])=>`<div class="a ${got[k]?"on":"off"}">${esc(t)}<small>${esc(d)}</small></div>`).join("")+"</div>"}
+
+{const _f=finish;finish=function(){
+  if(G.kind==="reto"){const ok=Object.values(G.first).filter(Boolean).length;if(!(ST.reto&&ST.reto.d===today()))ST.nreto=(ST.nreto||0)+1;ST.reto={d:today(),ok:Math.max(ok,ST.reto&&ST.reto.d===today()?ST.reto.ok:0)};save()}
+  if(G.kind==="exam"&&MD.id==="efa"){const v=Object.values(G.first);if(v.length&&v.filter(Boolean).length/v.length>=.7){ST.exPass=1;save()}}
+  _f();
+  if(G.kind==="reto"){const ok=Object.values(G.first).filter(Boolean).length;$("sub").textContent=ok===5?"Reto perfecto. Mañana, otro.":"Las falladas pasan a «Mis fallos» de su módulo para repasarlas.";$("acts").innerHTML=`<button class="chunk" type="button" data-a="hub">Volver al inicio</button>`}
+  achCheck()}}
+{const _h=hub;hub=function(){_h();retoBtn();achBox()}}
+{const _m=menu;menu=function(){_m();$("nfal").textContent=dueF().length}}
+{const _o=openFal;openFal=function(){_o();const n=S.fal.length,d=dueF().length,w=n-d;
+  if(n){$("falh").textContent=d?`Tienes ${d} pregunta${d>1?"s":""} para hoy`:"Todo repasado por hoy";
+    $("fall").textContent=(d?"Rondas de hasta 10 preguntas. Si aciertas, la pregunta vuelve a 1, 3 y 7 días; tras el último acierto sale de la lista. Si fallas, empieza de nuevo.":"Vuelve otro día: las preguntas acertadas reaparecen a 1, 3 y 7 días para que no se olviden.")+(w?` Programadas para más adelante: ${w}.`:"");
+    $("falgo").disabled=!d}}}
+
 $("start").addEventListener("click",()=>show(ST.name||ST.noname?"hub":"name"));
 $("nform").addEventListener("submit",e=>{e.preventDefault();const v=$("nin").value.trim().slice(0,24);if(!v){$("nin").focus();return}ST.name=v;delete ST.noname;save();show("hub")});
 $("nskip").addEventListener("click",()=>{ST.noname=1;delete ST.name;save();show("hub")});
