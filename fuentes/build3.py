@@ -25,6 +25,27 @@ for ui,(name,easy,med,hard) in enumerate(TMODS):
         L.append({"n":ln,"t":cs,"q":qs})
     U_T.append({"n":name,"c":COL_T[ui],"L":L})
 
+# --- Ampliación de Trading: preguntas añadidas al final de lecciones existentes y lecciones nuevas al final de cada unidad
+from trading2_a import TOP, NEW
+from trading2_b import NEW_B
+def cq(q):
+    if q[0]=="c":
+        _,t,r,u,d,e=q; return {"t":t,"r":round(float(r),max(d+2,4)),"u":u,"d":d,"e":e}
+    t,c,f1,f2,f3,e=q; assert len({c,f1,f2,f3})==4,t; return {"t":t,"o":[c,f1,f2,f3],"e":e}
+for (ui,li),qs in TOP.items():
+    U_T[ui]["L"][li]["q"]+= [cq(q) for q in qs]
+for ui,ls in list(NEW.items())+list(NEW_B.items()):
+    for ln,cards,qs in ls:
+        assert len(qs)==10,(ln,len(qs))
+        U_T[ui]["L"].append({"n":ln,"t":cards,"q":[cq(q) for q in qs]})
+for u in U_T:
+    for l in u["L"]: assert len(l["q"])>=10,(u["n"],l["n"],len(l["q"]))
+P_T=[list(p) for p in P_T]
+for (ui,li),qs in TOP.items():
+    P_T[ui]+=[[q[1],cq(q)["r"],q[3],q[4],q[5]] for q in qs if q[0]=="c"]
+for ui,ls in list(NEW.items())+list(NEW_B.items()):
+    for ln,cards,qs in ls: P_T[ui]+=[[q[1],cq(q)["r"],q[3],q[4],q[5]] for q in qs if q[0]=="c"]
+
 # --- Módulos nuevos (EFA y Fundamentos)
 from efa_u1 import U1,P1
 from efa_u2_5 import U2,P2,U3,P3,U4,P4,U5,P5
