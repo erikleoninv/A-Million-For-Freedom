@@ -108,7 +108,7 @@ MODS=[
   "h":"Trading de cero a <span>avanzado</span>","lead":"Avanza lección a lección: primero aprendes con tarjetas y gráficos, después lo pones a prueba. Cada lección superada desbloquea la siguiente.",
   "calc":"Ejercicios por unidad: pips, margen, tamaño de posición, drawdown, esperanza… Escribes el número y se corrige al momento.","glt":"Diccionario del trader","U":U_T,"P":P_T,"SIM":SIM,"GL":sorted(GL,key=lambda x:x[0].lower())},
  {"id":"efa","n":"Certificación EFA","ic":"3","lv":"Nivel profesional","c":"#ffb37a","d":"Los 10 módulos de la guía EFA de EFPA España, con ejercicios de cálculo y simulacro de examen.",
-  "h":"Prepara el <span>EFA</span>","lead":"Los 10 módulos de la certificación European Financial Advisor, basados en tus apuntes de la guía V1/26. Las cifras normativas pueden cambiar: contrástalas con la guía vigente antes del examen.",
+  "h":"Prepara el <span>EFA</span>","lead":"Los 10 módulos de la certificación European Financial Advisor, basados en la guía V1/26. Las cifras normativas pueden cambiar: contrástalas con la guía vigente antes del examen.",
   "calc":"Ejercicios por módulo: capitalización, bonos, carteras, fondos, hipotecas, impuestos, jubilación…","U":U_E,"P":P_E,"EX":EX},
 ]
 J=lambda o: json.dumps(o,ensure_ascii=False,separators=(",",":"))
