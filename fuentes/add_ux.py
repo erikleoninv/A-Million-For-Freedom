@@ -25,3 +25,5 @@ R('background-image:radial-gradient(light-dark(#e9e4ff,#272238) 1.5px,transparen
   'background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;background-attachment:fixed}\n'
   'body::before{content:"";position:fixed;left:0;right:0;bottom:0;height:45vh;z-index:-1;pointer-events:none;background:var(--chart);'
   '-webkit-mask:url("data:image/svg+xml,'+_line+'") center/100% 100% no-repeat;mask:url("data:image/svg+xml,'+_line+'") center/100% 100% no-repeat}')
+# Color de acción: azul claro de la marca en lugar del amarillo
+R('--y:#ffd23f;','--y:#7cc0ff;')
