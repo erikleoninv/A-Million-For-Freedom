@@ -160,5 +160,27 @@ R('if(d.go)return go(d.go);','if(d.go)return go(d.go);\n  if(d.mod){useMod(d.mod
 R('$("home").addEventListener("click",()=>show("menu"));','$("home").addEventListener("click",()=>{const cur=[...document.querySelectorAll("main section")].find(x=>x.style.display==="block");show(cur&&cur.id==="menu"?"hub":"menu")});\n$("exgo").addEventListener("click",startExam);')
 R('if(t==="glo"){$("gq").value="";glo();return show("glo")}','if(t==="glo"){$("gq").value="";$("gltitle").textContent=MD.glt||"Glosario";glo();return show("glo")}')
 R('\nshow("menu");\n}\n</script>','\nshow("hub");\n}\n</script>')
+# ---------- portada de bienvenida
+INTRO='''<style>
+#intro{text-align:center;padding-top:8vh}
+#intro .logo{width:120px;height:120px;margin:0 auto 22px;border-radius:50%;background:#1d1a2e;border:4px solid var(--line);display:grid;place-items:center;font:700 46px Fredoka,sans-serif;color:var(--y);box-shadow:0 6px 0 var(--line)}
+#intro .wel{font:700 20px Fredoka,sans-serif;color:var(--mut);margin:0 0 6px}
+#intro h1{font-size:clamp(40px,10vw,72px);line-height:1;margin:0 0 14px}
+#intro h1 span{background:var(--y);color:#1d1a2e;padding:0 12px;border-radius:12px;display:inline-block;transform:rotate(-2deg)}
+#intro .sub{font-weight:800;font-size:18px;color:var(--mut);margin:0 0 34px}
+#start{background:var(--y);color:#1d1a2e;font:700 24px Fredoka,sans-serif;padding:14px 56px;min-height:60px}
+</style>
+<section id="intro">
+<div class="logo" aria-hidden="true">1M</div>
+<p class="wel">Bienvenido a</p>
+<h1>A MILLION <span>FOR FREEDOM</span></h1>
+<p class="sub">Un juego de finanzas por Erik Leon</p>
+<button class="chunk" id="start" type="button">Empezar</button>
+</section>
+'''
+R('<section id="hub">',INTRO+'<section id="hub">')
+R("$(\"home\").style.display=id===\"hub\"?\"none\":\"\";","$(\"home\").style.display=id===\"hub\"||id===\"intro\"?\"none\":\"\";")
+R('\nshow("hub");\n}\n</script>','\n$("start").addEventListener("click",()=>show("hub"));\nshow("intro");\n}\n</script>')
+
 open('/home/claude/build/app.html','w',encoding='utf-8').write(s)
 print("ok",len(s))

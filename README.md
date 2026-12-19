@@ -10,6 +10,6 @@ Se juega en la web (GitHub Pages) y se puede instalar en el móvil como app (PWA
 - `fuentes/`: los scripts que generan el juego.
 
 ## Regenerar el juego
-En `fuentes/`: `python3 patch.py && python3 build3.py`. Genera `fuentes/index.html`; después hay que añadirle las líneas de PWA (manifest, iconos y registro de `sw.js`) y copiarlo a la raíz.
+En `fuentes/`: `python3 patch.py && python3 build3.py`. Genera `fuentes/index.html`; después `python3 make_pwa.py index.html ../index.html` lo copia a la raíz con las líneas de PWA.
 
 Aviso: juego educativo. No es asesoramiento financiero.

@@ -67,6 +67,22 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .mcard em{font-style:normal;font-weight:800;font-size:13px;display:block;margin-top:6px}
 .step{display:inline-block;background:#fff;border:2px solid #1d1a2e;border-radius:999px;padding:0 10px;font-weight:800;font-size:12px;margin-bottom:6px}
 </style>
+<style>
+#intro{text-align:center;padding-top:8vh}
+#intro .logo{width:120px;height:120px;margin:0 auto 22px;border-radius:50%;background:#1d1a2e;border:4px solid var(--line);display:grid;place-items:center;font:700 46px Fredoka,sans-serif;color:var(--y);box-shadow:0 6px 0 var(--line)}
+#intro .wel{font:700 20px Fredoka,sans-serif;color:var(--mut);margin:0 0 6px}
+#intro h1{font-size:clamp(40px,10vw,72px);line-height:1;margin:0 0 14px}
+#intro h1 span{background:var(--y);color:#1d1a2e;padding:0 12px;border-radius:12px;display:inline-block;transform:rotate(-2deg)}
+#intro .sub{font-weight:800;font-size:18px;color:var(--mut);margin:0 0 34px}
+#start{background:var(--y);color:#1d1a2e;font:700 24px Fredoka,sans-serif;padding:14px 56px;min-height:60px}
+</style>
+<section id="intro">
+<div class="logo" aria-hidden="true">1M</div>
+<p class="wel">Bienvenido a</p>
+<h1>A MILLION <span>FOR FREEDOM</span></h1>
+<p class="sub">Un juego de finanzas por Erik Leon</p>
+<button class="chunk" id="start" type="button">Empezar</button>
+</section>
 <section id="hub">
 <h1 class="h">De cero a <span>experto</span> en finanzas</h1>
 <p class="lead">Tres módulos con el mismo método: aprendes con tarjetas, lo pones a prueba y cada lección superada abre la siguiente. Empieza por Fundamentos si partes de cero.</p>
@@ -287,7 +303,7 @@ const nDone=m=>Object.values(ST.m[m.id].done).filter(v=>v>0).length;
 let qi=-1;
 function quote(){let n;do{n=Math.floor(Math.random()*QT.length)}while(n===qi&&QT.length>1);qi=n;$("qtext").textContent=QT[n][0];$("qwho").textContent="— "+QT[n][1]}
 
-function show(id){for(const s of document.querySelectorAll("main section"))s.style.display=s.id===id?"block":"none";$("home").style.display=id==="hub"?"none":"";$("home").textContent=id==="menu"?"Módulos":"Menú";if(id==="menu")menu();if(id==="hub")hub();quote();window.scrollTo(0,0)}
+function show(id){for(const s of document.querySelectorAll("main section"))s.style.display=s.id===id?"block":"none";$("home").style.display=id==="hub"||id==="intro"?"none":"";$("home").textContent=id==="menu"?"Módulos":"Menú";if(id==="menu")menu();if(id==="hub")hub();quote();window.scrollTo(0,0)}
 const setC=c=>document.documentElement.style.setProperty("--c",c);
 
 function hub(){
@@ -622,7 +638,8 @@ $("falgo").addEventListener("click",startFal);
 $("gq").addEventListener("input",glo);
 $("falclr").addEventListener("click",()=>{if($("falclr").dataset.s){S.fal=[];save();delete $("falclr").dataset.s;$("falclr").textContent="Vaciar lista";openFal()}else{$("falclr").dataset.s=1;$("falclr").textContent="¿Seguro? Pulsa otra vez"}});
 document.addEventListener("keydown",e=>{if($("play").style.display!=="block"||e.target.tagName==="INPUT"||!G||G.kind==="sim"||G.ci<G.cards.length)return;const k="abcd".indexOf(e.key.toLowerCase());const q=G.items[G.i];if(k>-1&&q&&q.o&&!G.done&&k<q.op.length&&!G.h.includes(k)){G.sel=k;opts();$("chk").disabled=false}else if(e.key==="Enter"){const b=$("pact").querySelector("button");if(b&&!b.disabled)b.click()}});
-show("hub");
+$("start").addEventListener("click",()=>show("hub"));
+show("intro");
 }
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
