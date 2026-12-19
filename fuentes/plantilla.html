@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test EFA por módulos</title>
+<meta name="claude:search" content="Juego para preparar la certificación EFA de EFPA España con modo entrenamiento, modo examen y repaso de fallos. En entrenamiento se eligen módulo y dificultad para tests de 10 preguntas con pistas, o ejercicios prácticos de cálculo con respuesta numérica; el examen simula 50 preguntas ponderadas por módulo con nota desglosada. Estilo desenfadado y colorido, tipo quiz o trivial, con repaso de errores al estilo Duolingo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#15131f);--ink:light-dark(#1d1a2e,#f3f0ff);--mut:light-dark(#615c78,#aaa4c4);--card:light-dark(#fff,#211e30);--line:light-dark(#1d1a2e,#0a0912);--y:#ffd23f;--ok:#1fb86a;--ko:#ff5d5d;--c:#a8b8ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(light-dark(#e9e4ff,#272238) 1.5px,transparent 1.5px);background-size:22px 22px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #7c5cff;outline-offset:3px}
+h1,h2,.f{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.08;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.chunk{border:3px solid var(--line);border-radius:16px;box-shadow:0 5px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.chunk:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--line)}
+.chunk:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+main section{display:none;padding:32px 0 56px}
+.back{margin-top:24px;background:none;border:0;font-weight:800;text-decoration:underline;min-height:44px;color:var(--mut)}
+.tag{display:inline-block;background:var(--c);color:#1d1a2e;font-weight:800;padding:4px 14px;border:3px solid var(--line);border-radius:999px;margin-bottom:14px}
+.h{font-size:clamp(30px,6vw,46px);margin-bottom:10px}
+.lead{color:var(--mut);font-weight:700;margin:0 0 24px;max-width:600px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--y);border-bottom:3px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;color:#1d1a2e}
+#home{background:#fff;color:#1d1a2e;font-weight:800;padding:8px 18px;min-height:44px;border-radius:12px}
+</style>
+<header><div class="wrap">
+<span class="brand f"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M8 15l10-5 10 5-10 5z" fill="#1d1a2e"/><path d="M12 17v5c0 2 12 2 12 0v-5" fill="none" stroke="#1d1a2e" stroke-width="2.5"/><path d="M28 15v6" stroke="#1d1a2e" stroke-width="2"/><circle cx="28" cy="22" r="1.8" fill="#ff5d5d"/></svg>Test EFA</span>
+<button id="home" class="chunk" type="button" style="visibility:hidden">Menú</button>
+</div></header>
+
+<style>
+#menu h1{font-size:clamp(34px,7vw,54px)}
+#menu h1 span{background:var(--y);color:#1d1a2e;padding:0 10px;border-radius:10px;display:inline-block;transform:rotate(-2deg)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.big button{text-align:start;padding:22px;min-height:170px;display:flex;flex-direction:column;gap:8px;color:#1d1a2e;background:var(--bc);position:relative}
+.big strong{font-family:Fredoka,sans-serif;font-size:28px;line-height:1.1}
+.big small{font-weight:700;font-size:15px}
+.big svg{width:44px;height:44px}
+.badge{position:absolute;top:14px;right:14px;background:#ff5d5d;color:#fff;border:3px solid #1d1a2e;border-radius:999px;min-width:36px;padding:0 8px;text-align:center;font-family:Fredoka,sans-serif;font-weight:700}
+</style>
+<main class="wrap">
+<section id="menu">
+<h1 class="h">¿Qué toca <span>repasar</span> hoy?</h1>
+<p class="lead">Entrena por módulos, haz un examen completo o limpia tus fallos. Con un 70% se aprueba el examen real.</p>
+<div class="big">
+<button class="chunk" type="button" data-go="train" style="--bc:#a8b8ff"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="17" width="7" height="10" rx="2" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><rect x="34" y="17" width="7" height="10" rx="2" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M10 22h24" stroke="#1d1a2e" stroke-width="4"/></svg><strong>Modo entrenamiento</strong><small>Tests por módulo y nivel, con pistas, o ejercicios prácticos de cálculo.</small></button>
+<button class="chunk" type="button" data-go="exam" style="--bc:#ff8f7a"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="4" width="28" height="36" rx="4" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M14 14h16M14 21h16M14 28h10" stroke="#1d1a2e" stroke-width="3"/></svg><strong>Modo examen</strong><small>50 preguntas repartidas como en el examen real, sin pistas y con nota por módulo.</small></button>
+<button class="chunk" type="button" data-go="fal" style="--bc:#7ee2a8"><span class="badge" id="nfal">0</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M15 15l14 14M29 15L15 29" stroke="#ff5d5d" stroke-width="4" stroke-linecap="round"/></svg><strong>Mis fallos</strong><small>Las preguntas que fallas se guardan aquí. Acierta y desaparecen.</small></button>
+</div>
+</section>
+
+<section id="train">
+<span class="tag" style="--c:#a8b8ff">Modo entrenamiento</span>
+<h2 class="h">¿Cómo quieres entrenar?</h2>
+<p class="lead">El test es de opciones; en la práctica escribes tú el resultado, como en la segunda parte del examen.</p>
+<div class="big">
+<button class="chunk" type="button" data-go="mods:test" style="--bc:#ffd23f"><strong>Modo test</strong><small>10 preguntas de 4 opciones. Eliges módulo y dificultad. 2 pistas por pregunta.</small></button>
+<button class="chunk" type="button" data-go="mods:prac" style="--bc:#8ccfff"><strong>Modo práctica</strong><small>Ejercicios de cálculo: escribe el número y comprueba al momento con la solución.</small></button>
+</div>
+<button class="back" type="button" data-go="menu">Volver al menú</button>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:16px}
+.mod{display:flex;gap:14px;align-items:center;text-align:start;background:var(--mc);color:#1d1a2e;padding:14px 16px;min-height:84px}
+.mod b{font-family:Fredoka,sans-serif;font-size:28px;width:48px;height:48px;flex:none;border-radius:50%;background:#fff;border:3px solid #1d1a2e;display:grid;place-items:center}
+.mod span{font-weight:800;line-height:1.25}
+.mod em{display:block;font-style:normal;font-weight:700;font-size:13px;opacity:.75}
+</style>
+<section id="mods">
+<span class="tag" id="mtag"></span>
+<h2 class="h">Elige un módulo</h2>
+<p class="lead" id="mlead"></p>
+<div class="grid" id="mgrid"></div>
+<button class="back" type="button" data-go="train">Volver</button>
+</section>
+
+<style>
+#lvl{text-align:center}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;text-align:start}
+.lv button{padding:20px;background:var(--lc);color:#1d1a2e;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.lv .st{font-size:28px;letter-spacing:3px;line-height:1}
+.lv strong{font-family:Fredoka,sans-serif;font-size:28px}
+.lv small{font-weight:700;font-size:15px}
+</style>
+<section id="lvl">
+<span class="tag" id="lvmod"></span>
+<h2 class="h" style="margin-bottom:26px">Escoge dificultad</h2>
+<div class="lv">
+<button class="chunk" type="button" data-l="0" style="--lc:#7ee2a8"><span class="st">★☆☆</span><strong>Fácil</strong><small>Conceptos y definiciones básicas para calentar.</small></button>
+<button class="chunk" type="button" data-l="1" style="--lc:#ffd23f"><span class="st">★★☆</span><strong>Medio</strong><small>Matices, normativa y algún cálculo sencillo.</small></button>
+<button class="chunk" type="button" data-l="2" style="--lc:#ff8f7a"><span class="st">★★★</span><strong>Difícil</strong><small>Cálculos tipo examen y trampas de detalle.</small></button>
+</div>
+<button class="back" type="button" data-go="mods:test">Elegir otro módulo</button>
+</section>
+
+<style>
+#exam .card,#fal .card{background:var(--card);padding:22px;margin-bottom:20px}
+.dist{display:grid;gap:6px;margin:14px 0 6px}
+.dist div{display:grid;grid-template-columns:minmax(0,1fr) 120px 28px;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.dist i{display:block;height:12px;border-radius:6px;border:2px solid var(--line);background:var(--y)}
+.go{background:var(--ink);color:var(--bg);font-weight:800;padding:12px 30px;min-height:52px;font-size:17px}
+.go:disabled{opacity:.3;cursor:default;transform:none}
+.sec{background:var(--card);font-weight:800;padding:10px 20px;min-height:50px;margin-left:10px}
+</style>
+<section id="exam">
+<span class="tag" style="--c:#ff8f7a">Modo examen</span>
+<h2 class="h">Simulacro de examen</h2>
+<p class="lead">50 preguntas de todos los niveles, repartidas según el peso de cada módulo. Sin pistas. Se aprueba con 35 aciertos.</p>
+<div class="card chunk"><strong class="f" style="font-size:20px">Reparto de preguntas</strong><div class="dist" id="dist"></div></div>
+<button class="go chunk" id="exgo" type="button">Empezar examen</button>
+<button class="back" type="button" data-go="menu" style="display:block">Volver al menú</button>
+</section>
+
+<section id="fal">
+<span class="tag" style="--c:#7ee2a8">Mis fallos</span>
+<h2 class="h" id="falh"></h2>
+<p class="lead" id="fall"></p>
+<div class="card chunk" id="falmods"></div>
+<button class="go chunk" id="falgo" type="button">Repasar fallos</button><button class="sec chunk" id="falclr" type="button">Vaciar lista</button>
+<button class="back" type="button" data-go="menu" style="display:block">Volver al menú</button>
+</section>
+
+<style>
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:800;font-size:14px;margin-bottom:12px}
+.top span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px 12px}
+.dots{display:flex;gap:4px;margin-bottom:20px}
+.dots i{flex:1;height:10px;border-radius:5px;border:2px solid var(--line);background:var(--card)}
+.dots i.d{background:var(--c)}.dots i.n{background:var(--y)}
+.qcard{background:var(--c);color:#1d1a2e;padding:22px 22px 24px;margin-bottom:20px;position:relative}
+.qcard .num{position:absolute;top:-16px;left:18px;background:#fff;border:3px solid #1d1a2e;border-radius:999px;padding:0 12px;font-family:Fredoka,sans-serif;font-weight:700}
+.qt{font-size:clamp(19px,3.3vw,25px);font-weight:600;line-height:1.3;font-family:Fredoka,sans-serif}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:start;background:var(--card);padding:12px 16px;margin-bottom:14px;min-height:58px;font-weight:700}
+.opt b{flex:none;width:34px;height:34px;border-radius:10px;border:3px solid var(--line);display:grid;place-items:center;font-family:Fredoka,sans-serif;background:var(--bg)}
+.opt.sel{background:var(--y);color:#1d1a2e}
+.opt.sel b{background:#fff;color:#1d1a2e;border-color:#1d1a2e}
+.opt.x{opacity:.4;box-shadow:none;transform:none;cursor:default}.opt.x span{text-decoration:line-through 3px var(--ko)}
+.hrow{display:flex;justify-content:flex-end;margin:-6px 0 14px}
+#hint{background:#fff;color:#1d1a2e;font-weight:800;padding:6px 16px;min-height:44px;display:flex;align-items:center;gap:8px}
+#hint i{font-style:normal;background:var(--y);border:2px solid #1d1a2e;border-radius:999px;padding:0 8px;font-size:14px}
+#hint:disabled{opacity:.35;cursor:default;transform:none}
+</style>
+<section id="quiz">
+<div class="top"><span id="mname"></span><span id="lname"></span></div>
+<div class="dots" id="dots"></div>
+<div class="qcard chunk"><span class="num" id="count"></span><div class="qt" id="qt"></div></div>
+<div class="hrow" id="hrow"><button id="hint" class="chunk" type="button">Pista <i id="hleft">2</i></button></div>
+<div id="opts"></div>
+<button id="next" class="go chunk" type="button" disabled>Siguiente</button>
+</section>
+
+<style>
+.ans{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.ans input{flex:1 1 220px;min-height:56px;font-size:20px;font-weight:800;padding:8px 16px;border:3px solid var(--line);border-radius:14px;background:var(--card)}
+.ans span{font-weight:800;font-size:20px}
+.fb{display:none;padding:16px 18px;margin-bottom:18px;color:#1d1a2e}
+.fb strong{font-family:Fredoka,sans-serif;font-size:22px;display:block}
+.fb p{margin:6px 0 0;font-weight:700}
+</style>
+<section id="prac">
+<div class="top"><span id="pname"></span><span id="pcount"></span></div>
+<div class="dots" id="pdots"></div>
+<div class="qcard chunk"><span class="num">Ejercicio</span><div class="qt" id="pq"></div></div>
+<form class="ans" id="pform"><input id="pin" inputmode="decimal" autocomplete="off" placeholder="Tu resultado" aria-label="Tu resultado"><span id="punit"></span><button class="go chunk" id="pchk" type="submit">Comprobar</button></form>
+<div class="fb chunk" id="pfb"><strong id="pfbh"></strong><p id="pfbs"></p><p id="pfbe" style="font-weight:600"></p></div>
+<button class="go chunk" id="pnext" type="button" style="display:none">Siguiente</button>
+<p class="lead" style="margin-top:18px;font-size:14px">Usa coma para los decimales. Se acepta un margen del 1% por redondeos.</p>
+</section>
+
+<style>
+.score{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:22px;margin-bottom:22px;color:#1d1a2e}
+.ring{width:130px;height:130px;flex:none;border-radius:50%;background:#fff;border:4px solid #1d1a2e;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:40px;font-weight:700}
+.score h2{font-size:clamp(26px,5vw,38px)}
+.score p{margin:6px 0 0;font-weight:700}
+.bymod{background:var(--card);padding:18px 20px;margin-bottom:22px}
+.bymod div{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,180px) 52px;gap:10px;align-items:center;font-weight:700;font-size:14px;padding:4px 0}
+.bymod .bar{height:14px;border-radius:7px;border:2px solid var(--line);background:var(--bg);overflow:hidden}
+.bymod .bar i{display:block;height:100%}
+.it{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;border-left-width:10px}
+.it.g{border-left-color:var(--ok)}.it.b{border-left-color:var(--ko)}
+.it h3{font-size:16px;margin:0 0 6px;line-height:1.35;font-weight:800}
+.it p{margin:4px 0 0;font-size:15px}
+.ok{color:var(--ok);font-weight:800}.ko{color:var(--ko);font-weight:800}
+.why{color:var(--mut);background:light-dark(#f4f1ff,#2a2640);border-radius:10px;padding:8px 10px;margin-top:8px!important}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.acts button{background:var(--card);font-weight:800;padding:10px 20px;min-height:50px}
+.acts button:first-child{background:var(--y);color:#1d1a2e}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
+</style>
+<section id="res">
+<div class="score chunk" id="sbox"><div class="ring" id="nota"></div><div><h2 id="verd"></h2><p id="sub"></p></div></div>
+<div class="bymod chunk" id="bymod"></div>
+<div id="list"></div>
+<div class="acts" id="acts"></div>
+</section>
+</main>
+<style>
+#quote{max-width:900px;margin:0 auto 40px;padding:0 18px}
+#quote figure{margin:0;background:var(--card);border:3px dashed var(--line);border-radius:16px;padding:18px 20px 16px 64px;position:relative}
+#quote figure::before{content:"\201C";position:absolute;left:16px;top:-6px;font:700 72px/1 Fredoka,sans-serif;color:#7c5cff}
+#quote blockquote{margin:0;font:600 18px/1.4 Fredoka,sans-serif}
+#quote figcaption{margin-top:8px;color:var(--mut);font-weight:700;font-size:14px}
+#quote small{display:block;margin-top:6px;color:var(--mut);font-size:12px}
+</style>
+<aside id="quote"><figure><blockquote id="qtext"></blockquote><figcaption id="qwho"></figcaption></figure><small>Citas traducidas al español; la fuente original va al pie de cada una.</small></aside>
+<canvas id="fx"></canvas>
+
+<script>
+{
+// ======== DATOS DEL JUEGO (sustituir por el contenido de trading) ========
+// M: un objeto por módulo. q: preguntas tipo test [enunciado, [CORRECTA, falsa, falsa, falsa], explicación de una frase].
+// La primera opción es siempre la correcta; el juego baraja las opciones al mostrarlas.
+const M=[
+{n:"Nombre del módulo 1",q:[
+["Pregunta de ejemplo fácil",["Correcta","Falsa","Falsa","Falsa"],"Explicación breve de por qué la correcta es la buena."],
+["Pregunta de ejemplo media",["Correcta","Falsa","Falsa","Falsa"],"Explicación breve."]
+]}
+];
+// LV: por cada módulo, una cifra por pregunta de M[i].q, en orden: 1 = fácil, 2 = medio.
+const LV=["12"];
+// H: preguntas difíciles por módulo (mismo formato que q).
+const H=[[
+["Pregunta de ejemplo difícil",["Correcta","Falsa","Falsa","Falsa"],"Explicación breve."]
+]];
+// X: preguntas medias extra por módulo (opcional, mismo formato).
+const X=[[]];
+// P: ejercicios prácticos por módulo: [enunciado, resultado numérico, unidad, decimales, explicación]. [] si el módulo no tiene.
+const P=[
+[["Ejercicio de ejemplo: 2 + 2",4,"",0,"Explicación del cálculo."]]
+];
+
+const COL=["#a8b8ff","#ffb4d9","#8fe3d6","#ffd23f","#c3a6ff","#ffb37a","#9ee59b","#ff9b9b","#8ccfff","#f3e57a"];
+const EX=[1]; // preguntas de cada módulo en el examen; la suma es el total
+const LVN=["Fácil","Medio","Difícil"],LVC=["#7ee2a8","#ffd23f","#ff8f7a"];
+const $=id=>document.getElementById(id);
+const L="ABCD";
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(n,d)=>n.toLocaleString("es-ES",{maximumFractionDigits:d});
+
+// Banco con identificadores estables
+const ALL=M.map((m,i)=>m.q.map((q,k)=>({id:`${i}-b-${k}`,m:i,l:LV[i][k]==="1"?0:1,q})).concat((X[i]||[]).map((q,k)=>({id:`${i}-x-${k}`,m:i,l:1,q}))).concat(H[i].map((q,k)=>({id:`${i}-h-${k}`,m:i,l:2,q}))));
+const BYID={};ALL.flat().forEach(x=>BYID[x.id]=x);
+
+// Mis fallos (guardado en este navegador)
+const KEY="efa-fallos";
+let FAL=[];try{FAL=JSON.parse(localStorage.getItem(KEY)||"[]").filter(id=>BYID[id])}catch(e){FAL=[]}
+const saveF=()=>{try{localStorage.setItem(KEY,JSON.stringify(FAL))}catch(e){}};
+const addF=id=>{if(!FAL.includes(id))FAL.push(id)};
+const delF=id=>{FAL=FAL.filter(x=>x!==id)};
+
+
+// Frases célebres con su fuente original (traducción propia)
+const QT=[
+["Frase de ejemplo (solo frases con fuente verificable).","Autor · Obra o fuente, año"]
+];
+let qi=-1;
+function quote(){let n;do{n=Math.floor(Math.random()*QT.length)}while(n===qi&&QT.length>1);qi=n;$("qtext").textContent=QT[n][0];$("qwho").textContent="— "+QT[n][1]}
+let mode="test",mi=0,lv=0,qs=[],cur=0,ans=[],hs=[];
+
+function show(id){for(const s of document.querySelectorAll("main section"))s.style.display=s.id===id?"block":"none";$("home").style.visibility=id==="menu"?"hidden":"visible";if(id==="menu")$("nfal").textContent=FAL.length;quote();window.scrollTo(0,0)}
+function setC(c){document.documentElement.style.setProperty("--c",c)}
+
+function go(t){
+  if(t==="menu"||t==="train")return show(t);
+  if(t==="exam")return openExam();
+  if(t==="fal")return openFal();
+  if(t.startsWith("mods:"))return openMods(t.slice(5));
+}
+function openMods(k){
+  mode=k;
+  const pr=k==="prac";
+  $("mtag").textContent=pr?"Modo práctica":"Modo test";$("mtag").style.setProperty("--c",pr?"#8ccfff":"#ffd23f");
+  $("mlead").textContent=pr?"Ejercicios de cálculo con respuesta numérica. El módulo 9 es teórico y no tiene.":"10 preguntas al azar del módulo y nivel que elijas.";
+  $("mgrid").innerHTML=M.map((m,i)=>{const n=pr?P[i].length:0;if(pr&&!n)return"";return `<button class="mod chunk" type="button" data-i="${i}" style="--mc:${COL[i]}"><b>${i+1}</b><span>${m.n}${pr?`<em>${n} ejercicio${n>1?"s":""}</em>`:""}</span></button>`}).join("");
+  show("mods");
+}
+function pickMod(i){
+  mi=i;setC(COL[i]);
+  if(mode==="prac")return startPrac(i);
+  $("lvmod").textContent=`Módulo ${i+1} · ${M[i].n}`;show("lvl");
+}
+
+// Construcción de rondas
+function buildTest(i,l){
+  const p=[[],[],[]];ALL[i].forEach(x=>p[x.l].push(x));
+  const order=l===0?[p[0],p[1]]:l===1?[p[1],shuf(p[0].concat(p[2]))]:[p[2],p[1]];
+  let out=[];for(const s of order){out=out.concat(shuf(s).slice(0,10-out.length));if(out.length>=10)break}
+  return shuf(out);
+}
+function prep(list){return list.map(x=>{const [t,o,e]=x.q;const op=shuf(o.map((v,k)=>({x:v,ok:k===0})));return{id:x.id,m:x.m,t,op,c:op.findIndex(z=>z.ok),e}})}
+function run(list,label,color){
+  cur=0;ans=[];hs=[];qs=prep(list);
+  $("lname").textContent=label;$("lname").style.background=color;$("lname").style.color="#1d1a2e";
+  $("hrow").style.display=mode==="exam"?"none":"flex";
+  show("quiz");draw();
+}
+function startTest(l){
+  lv=l;mode="test";
+  $("mname").textContent=`Módulo ${mi+1} · ${M[mi].n}`;
+  run(buildTest(mi,l),LVN[l],LVC[l]);
+}
+function startExam(){
+  mode="exam";setC("#ffb37a");
+  const list=shuf(EX.flatMap((n,i)=>shuf(ALL[i]).slice(0,n)));
+  $("mname").textContent="Simulacro de examen";
+  run(list,"Sin pistas","#ff8f7a");
+}
+function startFal(){
+  mode="fal";setC("#7ee2a8");
+  $("mname").textContent="Mis fallos";
+  run(shuf(FAL.map(id=>BYID[id])).slice(0,10),`${FAL.length} pendientes`,"#7ee2a8");
+}
+
+function draw(){
+  const q=qs[cur],n=qs.length;
+  $("count").textContent=`${cur+1} de ${n}`;
+  $("dots").innerHTML=qs.map((_,k)=>`<i class="${k<cur?"d":k===cur?"n":""}"></i>`).join("");
+  if(mode!=="test")$("mname").textContent=mode==="exam"?`Examen · Módulo ${q.m+1}`:`Mis fallos · Módulo ${q.m+1}`;
+  $("qt").textContent=q.t;
+  const h=hs[cur]||[];
+  $("opts").innerHTML=q.op.map((o,k)=>`<button class="opt chunk${ans[cur]===k?" sel":""}${h.includes(k)?" x":""}" type="button" data-k="${k}"${h.includes(k)?" disabled":""}><b>${L[k]}</b><span>${esc(o.x)}</span></button>`).join("");
+  const hl=2-h.length;$("hleft").textContent=hl;$("hint").disabled=hl<1;
+  $("next").disabled=ans[cur]==null;
+  $("next").textContent=cur===n-1?"Ver mi nota":"Siguiente";
+}
+
+const MSG=[[1,"¡Pleno!","Ni una mancha. Si sigues así, el examen va a ser un trámite."],[.8,"¡Muy bien!","Aprobado con margen. Repasa los fallos y a por el pleno."],[.7,"Aprobado justo","Estás en el 70% del examen real. Un empujón más y vas sobrado."],[.5,"Casi","Te quedas cerca del corte. Mira las explicaciones y repite."],[0,"Toca repasar","Sin drama: para esto es el test. Lee los fallos y vuelve a intentarlo."]];
+function finish(){
+  const n=qs.length,good=qs.map((q,i)=>ans[i]===q.c),ok=good.filter(Boolean).length,r=ok/n;
+  let cleared=0;
+  qs.forEach((q,i)=>{if(good[i]){if(mode==="fal"&&FAL.includes(q.id)){delF(q.id);cleared++}}else addF(q.id)});
+  saveF();
+  const m=MSG.find(x=>r>=x[0]);
+  $("nota").textContent=`${ok}/${n}`;
+  $("verd").textContent=m[1];
+  const used=hs.reduce((a,h)=>a+(h?h.length:0),0);
+  const pist=used===0?"sin pistas":used===1?"1 pista usada":used+" pistas usadas";
+  $("sub").textContent=mode==="test"?`${m[2]} Nivel ${LVN[lv].toLowerCase()} · ${pist}.`:mode==="exam"?`${r>=.7?"Aprobarías":"No llegarías al aprobado"}: hacen falta 35 aciertos.`:`Has quitado ${cleared} de tu lista · quedan ${FAL.length} · ${pist}.`;
+  $("sbox").style.background=r>=.7?"#7ee2a8":r>=.5?"#ffd23f":"#ff9b9b";
+  // Nota por módulo (examen)
+  if(mode==="exam"){
+    const t=EX.map(()=>[0,0]);qs.forEach((q,i)=>{t[q.m][1]++;if(good[i])t[q.m][0]++});
+    $("bymod").innerHTML=`<strong class="f" style="font-size:20px;display:block;margin-bottom:8px">Nota por módulo</strong>`+t.map(([a,b],i)=>{const p=b?a/b:0;return `<div><span>${i+1}. ${esc(M[i].n)}</span><span class="bar"><i style="width:${p*100}%;background:${p>=.7?"var(--ok)":p>=.5?"var(--y)":"var(--ko)"}"></i></span><span>${a}/${b}</span></div>`}).join("");
+    $("bymod").style.display="block";
+  }else $("bymod").style.display="none";
+  $("list").innerHTML=qs.map((q,i)=>{
+    const g=good[i];
+    return `<div class="it ${g?"g":"b"}"><h3>${g?"✓":"✗"} ${i+1}. ${esc(q.t)}</h3>`+
+    (g?`<p class="ok">${L[q.c]}) ${esc(q.op[q.c].x)}</p>`:
+    `<p class="ko">Tu respuesta: ${L[ans[i]]}) ${esc(q.op[ans[i]].x)}</p><p class="ok">Correcta: ${L[q.c]}) ${esc(q.op[q.c].x)}</p><p class="why">${esc(q.e)}</p>`)+`</div>`;
+  }).join("");
+  const A=mode==="test"?[["again","Otra ronda"],["chg","Cambiar nivel"],["menu","Volver al menú"]]:mode==="exam"?[["exam","Otro examen"],["fal","Ir a mis fallos"],["menu","Volver al menú"]]:[FAL.length?["falgo","Seguir repasando"]:null,["menu","Volver al menú"]].filter(Boolean);
+  $("acts").innerHTML=A.map(([k,t])=>`<button class="chunk" type="button" data-a="${k}">${t}</button>`).join("");
+  show("res");
+  if(r>=.7)confetti();
+}
+
+// Modo examen y mis fallos
+function openExam(){
+  $("dist").innerHTML=EX.map((n,i)=>`<div><span>${i+1}. ${esc(M[i].n)}</span><span><i style="width:${n/12*100}%"></i></span><span>${n}</span></div>`).join("");
+  show("exam");
+}
+function openFal(){
+  const n=FAL.length;
+  $("falh").textContent=n?`Tienes ${n} pregunta${n>1?"s":""} pendiente${n>1?"s":""}`:"Lista limpia";
+  $("fall").textContent=n?"Rondas de hasta 10 preguntas. Cada acierto quita esa pregunta de la lista; si fallas, se queda.":"Aquí aparecerán las preguntas que falles en los tests y en el examen.";
+  const c=M.map(()=>0);FAL.forEach(id=>c[BYID[id].m]++);
+  $("falmods").innerHTML=n?`<strong class="f" style="font-size:20px">Por módulo</strong><div class="dist">${c.map((v,i)=>v?`<div><span>${i+1}. ${esc(M[i].n)}</span><span><i style="width:${Math.min(v/Math.max(...c),1)*100}%;background:#ff9b9b"></i></span><span>${v}</span></div>`:"").join("")}</div>`:`<strong class="f" style="font-size:20px">Nada que repasar</strong><p style="margin:6px 0 0;font-weight:700">Haz un test o un examen y vuelve.</p>`;
+  $("falgo").disabled=!n;$("falclr").style.display=n?"":"none";
+  show("fal");
+}
+
+// Modo práctica
+let pq=[],pc=0,pok=0,pdone=false;
+function startPrac(i){
+  pq=shuf(P[i]).slice(0,5);pc=0;pok=0;
+  $("pname").textContent=`Práctica · Módulo ${i+1} · ${M[i].n}`;
+  show("prac");pdraw();
+}
+function pdraw(){
+  const [t,,u]=pq[pc];pdone=false;
+  $("pcount").textContent=`${pc+1} de ${pq.length}`;
+  $("pdots").innerHTML=pq.map((_,k)=>`<i class="${k<pc?"d":k===pc?"n":""}"></i>`).join("");
+  $("pq").textContent=t;$("punit").textContent=u;
+  $("pin").value="";$("pin").disabled=false;$("pchk").style.display="";
+  $("pfb").style.display="none";$("pnext").style.display="none";
+  $("pin").focus({preventScroll:true});
+}
+function num(s){
+  s=String(s).replace(/[\s€%]/g,"").replace("−","-");
+  if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
+  return s===""?NaN:Number(s);
+}
+function pcheck(){
+  if(pdone)return;
+  const v=num($("pin").value);if(isNaN(v)){$("pin").focus();return}
+  const [,r,u,d,e]=pq[pc];
+  const g=Math.abs(v-r)<=Math.max(Math.abs(r)*.01,.5*Math.pow(10,-d));
+  if(g)pok++;pdone=true;
+  $("pin").disabled=true;$("pchk").style.display="none";
+  $("pfb").style.background=g?"#7ee2a8":"#ff9b9b";
+  $("pfbh").textContent=g?"¡Correcto!":"No es correcto";
+  $("pfbs").textContent=`Resultado: ${fmt(r,d)}${u?" "+u:""}`;
+  $("pfbe").textContent=e;
+  $("pfb").style.display="block";
+  $("pnext").textContent=pc===pq.length-1?"Ver resultado":"Siguiente";$("pnext").style.display="";
+  $("pnext").focus({preventScroll:true});
+}
+function pnext(){
+  if(pc<pq.length-1){pc++;pdraw();return}
+  const n=pq.length,r=pok/n,m=MSG.find(x=>r>=x[0]);
+  $("nota").textContent=`${pok}/${n}`;$("verd").textContent=m[1];
+  $("sub").textContent="Práctica de cálculo. En el examen real esta parte puntúa aparte.";
+  $("sbox").style.background=r>=.7?"#7ee2a8":r>=.5?"#ffd23f":"#ff9b9b";
+  $("bymod").style.display="none";$("list").innerHTML="";
+  $("acts").innerHTML=[["prac","Otra ronda"],["mods:prac","Otro módulo"],["menu","Volver al menú"]].map(([k,t])=>`<button class="chunk" type="button" data-a="${k}">${t}</button>`).join("");
+  show("res");if(r>=.7)confetti();
+}
+
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cv=$("fx"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const cs=["#ffd23f","#ff5d5d","#7c5cff","#1fb86a","#8ccfff","#ffb4d9"];
+  const ps=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,v:2+Math.random()*4,s:5+Math.random()*7,r:Math.random()*6,w:(Math.random()-.5)*.2,c:cs[Math.floor(Math.random()*cs.length)]}));
+  let t=0;
+  const step=()=>{x.clearRect(0,0,cv.width,cv.height);for(const p of ps){p.y+=p.v;p.x+=Math.sin(p.y/30);p.r+=p.w;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(++t<220)requestAnimationFrame(step);else x.clearRect(0,0,cv.width,cv.height)};
+  step();
+}
+
+// Eventos
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g)return go(g.dataset.go);
+  const a=e.target.closest("[data-a]");
+  if(a){const k=a.dataset.a;
+    if(k==="again")return startTest(lv);
+    if(k==="chg")return pickMod(mi);
+    if(k==="falgo")return startFal();
+    if(k==="prac")return startPrac(mi);
+    return go(k);}
+});
+$("home").addEventListener("click",()=>show("menu"));
+$("mgrid").addEventListener("click",e=>{const b=e.target.closest(".mod");if(b)pickMod(+b.dataset.i)});
+document.querySelector(".lv").addEventListener("click",e=>{const b=e.target.closest("button");if(b)startTest(+b.dataset.l)});
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;ans[cur]=+b.dataset.k;draw()});
+$("hint").addEventListener("click",()=>{if(mode==="exam")return;const h=hs[cur]||(hs[cur]=[]);if(h.length>=2)return;const c=qs[cur].op.map((_,k)=>k).filter(k=>k!==qs[cur].c&&!h.includes(k));if(!c.length)return;const k=c[Math.floor(Math.random()*c.length)];h.push(k);if(ans[cur]===k)ans[cur]=null;draw()});
+$("next").addEventListener("click",()=>{if(ans[cur]==null)return;if(cur<qs.length-1){cur++;draw()}else finish()});
+$("exgo").addEventListener("click",startExam);
+$("falgo").addEventListener("click",startFal);
+$("falclr").addEventListener("click",()=>{if($("falclr").dataset.s){FAL=[];saveF();delete $("falclr").dataset.s;$("falclr").textContent="Vaciar lista";openFal()}else{$("falclr").dataset.s=1;$("falclr").textContent="¿Seguro? Pulsa otra vez"}});
+$("pform").addEventListener("submit",e=>{e.preventDefault();pcheck()});
+$("pnext").addEventListener("click",pnext);
+document.addEventListener("keydown",e=>{if($("quiz").style.display!=="block"||e.target.tagName==="INPUT")return;const k="abcd".indexOf(e.key.toLowerCase());if(k>-1&&!(hs[cur]||[]).includes(k)){ans[cur]=k;draw()}else if(e.key==="Enter"&&ans[cur]!=null)$("next").click()});
+show("menu");
+}
+</script>
+</body>
+</html>

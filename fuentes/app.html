@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Million for Freedom</title>
+<meta name="claude:search" content="Juego para aprender finanzas desde cero hasta nivel experto, con tres módulos al estilo Duolingo: Fundamentos (ahorro, inflación, deuda, inversión básica), Trading (de cero a avanzado, con gráficos de velas y simulador de EUR/USD) y EFA (preparación de la certificación European Financial Advisor de EFPA España, con simulacro de examen). Lecciones con teoría y preguntas, desafíos con corona, calculadora de ejercicios, repaso de fallos y nivel global.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf7,#15131f);--ink:light-dark(#1d1a2e,#f3f0ff);--mut:light-dark(#615c78,#aaa4c4);--card:light-dark(#fff,#211e30);--line:light-dark(#1d1a2e,#0a0912);--y:#ffd23f;--ok:#1fb86a;--ko:#ff5d5d;--c:#a8b8ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;background-image:radial-gradient(light-dark(#e9e4ff,#272238) 1.5px,transparent 1.5px);background-size:22px 22px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #7c5cff;outline-offset:3px}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.08;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.chunk{border:3px solid var(--line);border-radius:16px;box-shadow:0 5px 0 var(--line);transition:transform .12s,box-shadow .12s}
+.chunk:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--line)}
+.chunk:not(:disabled):active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+main section{display:none;padding:28px 0 56px}
+.back{margin-top:22px;background:none;border:0;font-weight:800;text-decoration:underline;min-height:44px;color:var(--mut)}
+.tag{display:inline-block;background:var(--c);color:#1d1a2e;font-weight:800;padding:4px 14px;border:3px solid var(--line);border-radius:999px;margin-bottom:14px}
+.h{font-size:clamp(30px,6vw,46px);margin-bottom:10px}
+.lead{color:var(--mut);font-weight:700;margin:0 0 22px;max-width:620px}
+.go{background:var(--ink);color:var(--bg);font-weight:800;padding:12px 30px;min-height:52px;font-size:17px}
+.go:disabled{opacity:.3;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--y);border-bottom:3px solid var(--line);position:sticky;top:0;z-index:5;color:#1d1a2e}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.15}.brand .by{font-family:Nunito,sans-serif;font-weight:800;font-size:16px;white-space:nowrap}header .wrap{flex-wrap:nowrap!important}@media(max-width:560px){.brand{font-size:18px}.brand .by{font-size:13px;display:block}}
+.hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{background:#fff;border:3px solid #1d1a2e;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+#home{background:#fff;color:#1d1a2e;font-weight:800;padding:6px 16px;min-height:44px;border-radius:12px}
+</style>
+<header><div class="wrap">
+<span class="brand f"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M12 9v18M24 7v16" stroke="#1d1a2e" stroke-width="2"/><rect x="9" y="13" width="6" height="9" rx="1" fill="#ff5d5d" stroke="#1d1a2e" stroke-width="2"/><rect x="21" y="10" width="6" height="9" rx="1" fill="#1fb86a" stroke="#1d1a2e" stroke-width="2"/></svg><span>A Million for Freedom<span class="by"> – por Erik Leon</span></span></span>
+<span class="hr"><button id="home" class="chunk" type="button" style="display:none">Menú</button></span>
+</div></header>
+
+<style>
+#menu h1{font-size:clamp(34px,7vw,54px)}
+#menu h1 span{background:var(--y);color:#1d1a2e;padding:0 10px;border-radius:10px;display:inline-block;transform:rotate(-2deg)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.big button{text-align:start;padding:22px;min-height:170px;display:flex;flex-direction:column;gap:8px;color:#1d1a2e;background:var(--bc);position:relative}
+.big strong{font-family:Fredoka,sans-serif;font-size:28px;line-height:1.1}
+.big small{font-weight:700;font-size:15px}
+.big svg{width:44px;height:44px}
+.badge{position:absolute;top:14px;right:14px;background:#ff5d5d;color:#fff;border:3px solid #1d1a2e;border-radius:999px;min-width:36px;padding:0 8px;text-align:center;font-family:Fredoka,sans-serif;font-weight:700}
+.lvlbox{background:var(--card);padding:16px 20px;margin-bottom:22px;display:grid;gap:8px}
+.lvlbox b{font-family:Fredoka,sans-serif;font-size:22px}
+.bar{height:16px;border-radius:8px;border:2px solid var(--line);background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+</style>
+<main class="wrap">
+<style>
+.mods{display:grid;gap:18px}
+.mcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;text-align:start;padding:20px;background:var(--bc);color:#1d1a2e}
+.mcard .ic{width:64px;height:64px;border-radius:18px;background:#fff;border:3px solid #1d1a2e;display:grid;place-items:center;font:700 30px Fredoka,sans-serif}
+.mcard strong{font-family:Fredoka,sans-serif;font-size:26px;line-height:1.1;display:block}
+.mcard small{font-weight:700;font-size:15px;display:block;margin:4px 0 8px}
+.mcard .bar{display:block;height:12px;background:#fff}
+.mcard em{font-style:normal;font-weight:800;font-size:13px;display:block;margin-top:6px}
+.step{display:inline-block;background:#fff;border:2px solid #1d1a2e;border-radius:999px;padding:0 10px;font-weight:800;font-size:12px;margin-bottom:6px}
+</style>
+<section id="hub">
+<h1 class="h">De cero a <span>experto</span> en finanzas</h1>
+<p class="lead">Tres módulos con el mismo método: aprendes con tarjetas, lo pones a prueba y cada lección superada abre la siguiente. Empieza por Fundamentos si partes de cero.</p>
+<div class="lvlbox chunk"><b id="gname"></b><div class="bar"><i id="gbar"></i></div><small id="gsub" style="font-weight:700;color:var(--mut)"></small></div>
+<div class="mods" id="mods"></div>
+</section>
+<section id="menu">
+<span class="tag" id="mtag"></span>
+<h1 class="h" id="mtitle"></h1>
+<p class="lead" id="mlead"></p>
+<div class="lvlbox chunk"><b id="lvname"></b><div class="bar"><i id="lvbar"></i></div><small id="lvsub" style="font-weight:700;color:var(--mut)"></small></div>
+<div class="big">
+<button class="chunk" type="button" data-go="path" style="--bc:#a8b8ff"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 38V12l14-8 14 8v26" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M16 38V24h12v14" fill="#ffd23f" stroke="#1d1a2e" stroke-width="3"/></svg><strong>Teoría</strong><small id="mtsub"></small></button>
+<button class="chunk" type="button" data-go="prac" id="bprac" style="--bc:#8ccfff"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" rx="4" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M12 18v12M20 14v10M28 20v10" stroke="#1d1a2e" stroke-width="3"/><rect x="9" y="21" width="6" height="6" fill="#1fb86a" stroke="#1d1a2e" stroke-width="2"/><rect x="25" y="22" width="6" height="6" fill="#ff5d5d" stroke="#1d1a2e" stroke-width="2"/></svg><strong>Práctica</strong><small id="prsub"></small></button>
+<button class="chunk" type="button" data-go="fal" style="--bc:#7ee2a8"><span class="badge" id="nfal">0</span><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M15 15l14 14M29 15L15 29" stroke="#ff5d5d" stroke-width="4" stroke-linecap="round"/></svg><strong>Mis fallos</strong><small>Las preguntas que fallas se guardan aquí. Acierta y desaparecen.</small></button>
+<button class="chunk" type="button" data-go="exam" id="bexam" style="--bc:#ff8f7a"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="4" width="28" height="36" rx="4" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M14 15l4 4 8-8M14 28h16" stroke="#1d1a2e" stroke-width="3" fill="none"/></svg><strong>Simulacro de examen</strong><small id="exsub"></small></button>
+<button class="chunk" type="button" data-go="glo" id="bglo" style="--bc:#ffb4d9"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="4" width="28" height="36" rx="4" fill="#fff" stroke="#1d1a2e" stroke-width="3"/><path d="M14 14h16M14 21h16M14 28h10" stroke="#1d1a2e" stroke-width="3"/></svg><strong>Glosario</strong><small>Los términos del módulo, explicados en una frase y con buscador.</small></button>
+</div>
+<button class="back" type="button" data-go="hub">Cambiar de módulo</button>
+</section>
+
+<style>
+.unit{margin-bottom:34px}
+.ubn{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--uc);color:#1d1a2e;padding:14px 18px;margin-bottom:18px}
+.ubn h2{font-size:clamp(20px,4vw,26px)}.ubn small{font-weight:800;display:block;opacity:.8}
+.ubn .cr{font-weight:800;font-size:14px;background:#fff;border:3px solid #1d1a2e;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.nodes{display:flex;flex-direction:column;align-items:center;gap:14px}
+.node{display:flex;flex-direction:column;align-items:center;gap:4px;transform:translateX(var(--x));max-width:170px;text-align:center}
+.node button{width:76px;height:76px;border-radius:50%;background:var(--uc);color:#1d1a2e;display:grid;place-items:center;font:700 26px Fredoka,sans-serif}
+.node.boss button{width:88px;height:88px;background:#ffd23f}
+.node.lock button{background:light-dark(#e4e1ee,#34304a);color:var(--mut);box-shadow:0 5px 0 var(--line);cursor:default}
+.node.cur button{animation:pul 1.6s ease-in-out infinite}
+@keyframes pul{50%{box-shadow:0 5px 0 var(--line),0 0 0 9px light-dark(#ffd23f99,#ffd23f55)}}
+.node span{font-weight:800;font-size:14px;line-height:1.2}
+.node em{font-style:normal;color:#e0a800;font-size:18px;letter-spacing:2px;line-height:1}
+</style>
+<section id="path">
+<span class="tag" style="--c:#a8b8ff">Teoría</span>
+<h2 class="h">Tu camino</h2>
+<p class="lead">Supera una lección con un 70% para abrir la siguiente. El desafío de cada unidad da una corona y, si ya dominas el tema, desbloquea toda la unidad.</p>
+<div id="units"></div>
+<button class="back" type="button" data-go="menu">Volver al menú</button>
+</section>
+
+<style>
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:800;font-size:14px;margin-bottom:12px}
+.top span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px 12px}
+.dots{display:flex;gap:4px;margin-bottom:20px}
+.dots i{flex:1;height:10px;border-radius:5px;border:2px solid var(--line);background:var(--card)}
+.dots i.d{background:var(--c)}.dots i.n{background:var(--y)}
+.qcard{background:var(--c);color:#1d1a2e;padding:22px 22px 24px;margin-bottom:20px;position:relative}
+.qcard .num{position:absolute;top:-16px;left:18px;background:#fff;border:3px solid #1d1a2e;border-radius:999px;padding:0 12px;font-family:Fredoka,sans-serif;font-weight:700}
+.qt{font-size:clamp(19px,3.3vw,24px);font-weight:600;line-height:1.3;font-family:Fredoka,sans-serif}
+.lt{font-size:17px;font-weight:700;line-height:1.55}.lt p{margin:10px 0 0}.lt b{background:#fff8;padding:0 4px;border-radius:4px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:start;background:var(--card);padding:12px 16px;margin-bottom:14px;min-height:58px;font-weight:700}
+.opt b{flex:none;width:34px;height:34px;border-radius:10px;border:3px solid var(--line);display:grid;place-items:center;font-family:Fredoka,sans-serif;background:var(--bg)}
+.opt.sel{background:var(--y);color:#1d1a2e}.opt.sel b{background:#fff;color:#1d1a2e;border-color:#1d1a2e}
+.opt.good{background:#7ee2a8;color:#1d1a2e}.opt.bad{background:#ff9b9b;color:#1d1a2e}
+.opt.x{opacity:.4;box-shadow:none;transform:none;cursor:default}.opt.x span{text-decoration:line-through 3px var(--ko)}
+.opt:disabled{cursor:default}
+.hrow{display:flex;justify-content:flex-end;margin:-6px 0 14px}
+.hint{background:#fff;color:#1d1a2e;font-weight:800;padding:6px 16px;min-height:44px;display:flex;align-items:center;gap:8px}
+.hint i{font-style:normal;background:var(--y);border:2px solid #1d1a2e;border-radius:999px;padding:0 8px;font-size:14px}
+.hint:disabled{opacity:.35;cursor:default}
+.ans{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.ans input{flex:1 1 200px;min-height:56px;font-size:20px;font-weight:800;padding:8px 16px;border:3px solid var(--line);border-radius:14px;background:var(--card)}
+.ans span{font-weight:800;font-size:20px}
+.fb{display:none;padding:16px 18px;margin-bottom:18px;color:#1d1a2e}
+.fb strong{font-family:Fredoka,sans-serif;font-size:22px;display:block}
+.fb p{margin:6px 0 0;font-weight:700}
+.chart{background:#fff;border:3px solid #1d1a2e;border-radius:12px;padding:6px;margin:8px 0 16px}.chart svg{display:block;width:100%;height:auto}
+.note{color:var(--mut);font-weight:700;font-size:14px;margin-top:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.sec{background:var(--card);font-weight:800;padding:10px 20px;min-height:52px}
+</style>
+<section id="play">
+<div class="top"><span id="ptitle"></span><span id="pstep"></span></div>
+<div class="dots" id="pdots"></div>
+<div class="qcard chunk"><span class="num" id="pnum"></span><div class="chart" id="pchart"></div><div id="pbody"></div></div>
+<div id="pctl"></div>
+<div class="fb chunk" id="pfb"><strong id="pfbh"></strong><p id="pfbs"></p><p id="pfbe" style="font-weight:600"></p></div>
+<div class="row" id="pact"></div>
+<p class="note" id="pnote"></p>
+</section>
+
+<style>
+.score{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:22px;margin-bottom:22px;color:#1d1a2e}
+.ring{width:130px;height:130px;flex:none;border-radius:50%;background:#fff;border:4px solid #1d1a2e;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:34px;font-weight:700;text-align:center;line-height:1}
+.ring small{display:block;font-size:22px;color:#e0a800;letter-spacing:2px;margin-top:4px}
+.score h2{font-size:clamp(26px,5vw,38px)}.score p{margin:6px 0 0;font-weight:700}
+.it{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;border-left-width:10px}
+.it.g{border-left-color:var(--ok)}.it.b{border-left-color:var(--ko)}
+.it h3{font-size:16px;margin:0 0 6px;line-height:1.35;font-weight:800;font-family:Nunito,sans-serif}
+.it p{margin:4px 0 0;font-size:15px}
+.ok{color:var(--ok);font-weight:800}.ko{color:var(--ko);font-weight:800}
+.why{color:var(--mut);background:light-dark(#f4f1ff,#2a2640);border-radius:10px;padding:8px 10px;margin-top:8px!important}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.acts button{background:var(--card);font-weight:800;padding:10px 20px;min-height:50px}
+.acts button:first-child{background:var(--y);color:#1d1a2e}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
+</style>
+<section id="res">
+<div class="score chunk" id="sbox"><div class="ring" id="nota"></div><div><h2 id="verd"></h2><p id="sub"></p></div></div>
+<div class="card chunk" id="bymod" style="display:none"></div>
+<div id="list"></div>
+<div class="acts" id="acts"></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:16px}
+.mod{display:flex;gap:14px;align-items:center;text-align:start;background:var(--mc);color:#1d1a2e;padding:14px 16px;min-height:84px}
+.mod b{font-family:Fredoka,sans-serif;font-size:26px;width:48px;height:48px;flex:none;border-radius:50%;background:#fff;border:3px solid #1d1a2e;display:grid;place-items:center}
+.mod span{font-weight:800;line-height:1.25}.mod em{display:block;font-style:normal;font-weight:700;font-size:13px;opacity:.75}
+.card{background:var(--card);padding:22px;margin-bottom:20px}
+</style>
+<section id="prac">
+<span class="tag" style="--c:#8ccfff">Práctica</span>
+<h2 class="h">Manos a la obra</h2>
+<p class="lead" id="plead"></p>
+<div class="big">
+<button class="chunk" type="button" data-go="calc" style="--bc:#ffd23f"><strong>Calculadora</strong><small id="calcsub"></small></button>
+<button class="chunk" type="button" data-go="sim" id="bsim" style="--bc:#ff8f7a"><strong>Simulador</strong><small>5 de 25 situaciones de EUR/USD con velas generadas. ¿Compras, vendes o esperas? Juzgamos tu proceso, no tu suerte.</small></button>
+</div>
+<button class="back" type="button" data-go="menu">Volver al menú</button>
+</section>
+
+<section id="calc">
+<span class="tag" style="--c:#ffd23f">Calculadora</span>
+<h2 class="h">Elige una unidad</h2>
+<p class="lead">5 ejercicios al azar. Se acepta un margen del 1% por redondeos; usa coma para los decimales.</p>
+<div class="grid" id="cgrid"></div>
+<button class="back" type="button" data-go="prac">Volver</button>
+</section>
+
+<style>
+#gq{width:100%;min-height:52px;font-size:17px;font-weight:700;padding:8px 16px;border:3px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:18px}
+.gl dt{font:700 19px Fredoka,sans-serif;margin-top:14px}.gl dd{margin:2px 0 0;font-weight:600}
+</style>
+<section id="glo">
+<span class="tag" style="--c:#ffb4d9">Glosario</span>
+<h2 class="h" id="gltitle">Glosario</h2>
+<input id="gq" type="search" placeholder="Busca un término…" aria-label="Buscar en el glosario" autocomplete="off">
+<dl class="gl card chunk" id="gl"></dl>
+<button class="back" type="button" data-go="menu">Volver al menú</button>
+</section>
+
+<section id="exam">
+<span class="tag" style="--c:#ff8f7a">Simulacro de examen</span>
+<h2 class="h">Simulacro de examen</h2>
+<p class="lead" id="exlead"></p>
+<div class="card chunk"><strong class="f" style="font-size:20px">Reparto de preguntas</strong><div id="exdist"></div></div>
+<button class="go chunk" id="exgo" type="button">Empezar examen</button>
+<button class="back" type="button" data-go="menu" style="display:block">Volver al menú</button>
+</section>
+<section id="fal">
+<span class="tag" style="--c:#7ee2a8">Mis fallos</span>
+<h2 class="h" id="falh"></h2>
+<p class="lead" id="fall"></p>
+<div class="card chunk" id="falmods"></div>
+<div class="row"><button class="go chunk" id="falgo" type="button">Repasar fallos</button><button class="sec chunk" id="falclr" type="button">Vaciar lista</button></div>
+<button class="back" type="button" data-go="menu" style="display:block">Volver al menú</button>
+</section>
+</main>
+
+<style>
+#quote{max-width:900px;margin:0 auto 40px;padding:0 18px}
+#quote figure{margin:0;background:var(--card);border:3px dashed var(--line);border-radius:16px;padding:18px 20px 16px 64px;position:relative}
+#quote figure::before{content:"\201C";position:absolute;left:16px;top:-6px;font:700 72px/1 Fredoka,sans-serif;color:#7c5cff}
+#quote blockquote{margin:0;font:600 18px/1.4 Fredoka,sans-serif}
+#quote figcaption{margin-top:8px;color:var(--mut);font-weight:700;font-size:14px}
+#quote small{display:block;margin-top:6px;color:var(--mut);font-size:12px}
+</style>
+<aside id="quote"><figure><blockquote id="qtext"></blockquote><figcaption id="qwho"></figcaption></figure><small>Citas traducidas al español; la fuente original va al pie de cada una. Juego educativo: no es asesoramiento ni promete rentabilidad. Antes de arriesgar dinero, opera en demo con un plan y un diario. Los gráficos son velas generadas, no datos reales.</small></aside>
+<canvas id="fx"></canvas>
+
+<script>
+{
+/*DATA*/
+const $=id=>document.getElementById(id),L="ABCD";
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rich=s=>esc(s).split("\n").map(p=>`<p>${p.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</p>`).join("");
+const fmt=(n,d)=>n.toLocaleString("es-ES",{maximumFractionDigits:d});
+const px=p=>p.toFixed(4).replace(".",",");
+
+// ---------- Módulos: cada uno con sus unidades (U), ejercicios (P), glosario (GL) y, si toca, simulador (SIM) y examen (EX)
+const KEY="finanzas-juego-v1",OLDKEY="trading-juego-v2";
+let ST={m:{}};
+try{ST=Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+MODS.forEach(m=>{const o=ST.m[m.id];ST.m[m.id]=Object.assign({done:{},crown:{},fal:[]},o&&(o.v||1)===(m.v||1)?o:{},{v:m.v||1})});
+// Migración: el progreso del juego de trading anterior pasa al módulo Trading
+if(!ST.mig){try{const o=JSON.parse(localStorage.getItem(OLDKEY)||"null");if(o){const t=ST.m.trading;Object.entries(o.done||{}).forEach(([k,v])=>t.done[k]=Math.max(t.done[k]||0,v));Object.assign(t.crown,o.crown||{});(o.fal||[]).forEach(id=>{if(!t.fal.includes(id))t.fal.push(id)})}}catch(e){}ST.mig=1}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};save();
+const ids=m=>{const r={};m.U.forEach((u,ui)=>u.L.forEach((l,li)=>l.q.forEach((x,k)=>{r[`${ui}.${li}.${k}`]=1})));return r};
+MODS.forEach(m=>{const ok=ids(m);ST.m[m.id].fal=ST.m[m.id].fal.filter(id=>ok[id])});
+let MD=null,U=[],P=[],SIM=[],GL=[],S=null,BYID={},LES=[];
+function useMod(id){
+  MD=MODS.find(m=>m.id===id);U=MD.U;P=MD.P;SIM=MD.SIM||[];GL=MD.GL||[];S=ST.m[id];ST.last=id;
+  BYID={};LES=[];
+  U.forEach((u,ui)=>u.L.forEach((l,li)=>{LES.push([ui,li]);l.q.forEach((x,k)=>{const qid=`${ui}.${li}.${k}`;BYID[qid]={...x,id:qid,u:ui}})}));
+}
+const addF=id=>{if(!S.fal.includes(id))S.fal.push(id)},delF=id=>{S.fal=S.fal.filter(x=>x!==id)};
+const lkey=(u,l)=>`${u}.${l}`;
+const unlocked=k=>k===0||S.done[lkey(...LES[k-1])]>0||S.done[lkey(...LES[k])]>0;
+const RK=["Novato","Aprendiz","Iniciado","Intermedio","Avanzado","Experto"];
+const rank=(n,t)=>{const f=n/t;const i=f>=1?5:f>=.75?4:f>=.55?3:f>=.35?2:f>=.15?1:0;const th=[0,.15,.35,.55,.75,1];return [RK[i],i<5?Math.ceil(th[i+1]*t)-n:0,RK[i+1]]};
+const nLes=m=>m.U.reduce((a,u)=>a+u.L.length,0);
+const nDone=m=>Object.values(ST.m[m.id].done).filter(v=>v>0).length;
+
+// ---------- Frases
+let qi=-1;
+function quote(){let n;do{n=Math.floor(Math.random()*QT.length)}while(n===qi&&QT.length>1);qi=n;$("qtext").textContent=QT[n][0];$("qwho").textContent="— "+QT[n][1]}
+
+function show(id){for(const s of document.querySelectorAll("main section"))s.style.display=s.id===id?"block":"none";$("home").style.display=id==="hub"?"none":"";$("home").textContent=id==="menu"?"Módulos":"Menú";if(id==="menu")menu();if(id==="hub")hub();quote();window.scrollTo(0,0)}
+const setC=c=>document.documentElement.style.setProperty("--c",c);
+
+function hub(){
+  const t=MODS.reduce((a,m)=>a+nLes(m),0),n=MODS.reduce((a,m)=>a+nDone(m),0),[r,left,nx]=rank(n,t);
+  $("gname").textContent=`Nivel global: ${r}`;$("gbar").style.width=`${n/t*100}%`;
+  $("gsub").textContent=`${n} de ${t} lecciones en todos los módulos`+(left?` · ${left} para ${nx}`:"");
+  $("mods").innerHTML=MODS.map((m,i)=>{const d=nDone(m),tl=nLes(m),f=ST.m[m.id].fal.length,cr=Object.keys(ST.m[m.id].crown).length;
+    return `<button class="mcard chunk" type="button" data-mod="${m.id}" style="--bc:${m.c}"><span class="ic" aria-hidden="true">${m.ic}</span><span><span class="step">${m.lv}</span><strong>${esc(m.n)}</strong><small>${esc(m.d)}</small><span class="bar"><i style="width:${d/tl*100}%"></i></span><em>${d} de ${tl} lecciones · ${cr} de ${m.U.length} coronas · Nivel ${rank(d,tl)[0]}${f?` · ${f} ${f>1?"fallos":"fallo"} por repasar`:""}</em></span></button>`}).join("");
+}
+function menu(){
+  const n=Object.values(S.done).filter(v=>v>0).length,cr=Object.keys(S.crown).length,[r,left,nx]=rank(n,LES.length);
+  $("mtag").textContent=MD.n;$("mtag").style.setProperty("--c",MD.c);
+  $("mtitle").innerHTML=MD.h;$("mlead").textContent=MD.lead;
+  $("mtsub").textContent=`Camino de ${U.length} unidades con lecciones, desafíos y coronas.`;
+  $("prsub").textContent=MD.SIM?"Calculadora de ejercicios y simulador de operaciones sobre gráficos.":"Ejercicios de cálculo por unidad: escribes el número y se corrige al momento.";
+  $("bexam").style.display=MD.EX?"":"none";if(MD.EX)$("exsub").textContent=`${MD.EX.reduce((a,b)=>a+b,0)} preguntas de todas las unidades, sin pistas. Se aprueba con un 70%.`;
+  $("bglo").style.display=GL.length?"":"none";
+  $("lvname").textContent=`Nivel en ${MD.n}: ${r}`;
+  $("lvbar").style.width=`${n/LES.length*100}%`;
+  $("lvsub").textContent=`${n} de ${LES.length} lecciones · ${cr} de ${U.length} coronas`+(left?` · ${left} lecciones para ${nx}`:"");
+  $("nfal").textContent=S.fal.length;
+}
+
+// ---------- Camino
+function openPath(){
+  let cur=-1;for(let k=0;k<LES.length;k++){if(!(S.done[lkey(...LES[k])]>0)&&unlocked(k)){cur=k;break}}
+  const X=[0,40,62,40,0,-40,-62];let k=0;
+  $("units").innerHTML=U.map((u,ui)=>{
+    const dn=u.L.filter((_,li)=>S.done[lkey(ui,li)]>0).length;
+    return `<div class="unit" style="--uc:${u.c}"><div class="ubn chunk"><div><small>Unidad ${ui+1}</small><h2>${esc(u.n)}</h2></div><span class="cr">${S.crown[ui]?"Corona":`${dn}/${u.L.length}`}</span></div><div class="nodes">`+
+    u.L.map((l,li)=>{const kk=k++,st=S.done[lkey(ui,li)]||0,op=unlocked(kk);
+      return `<div class="node${op?"":" lock"}${kk===cur?" cur":""}" style="--x:${X[li%X.length]}px"><button class="chunk" type="button" data-les="${ui}.${li}" ${op?"":"disabled"} aria-label="Lección ${li+1}: ${esc(l.n)}${op?"":" (bloqueada)"}">${op?li+1:`<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="11" width="16" height="12" rx="3" fill="currentColor"/><path d="M8 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="3"/></svg>`}</button><span>${esc(l.n)}</span>${st?`<em>${"★".repeat(st)}${"☆".repeat(3-st)}</em>`:""}</div>`}).join("")+
+    `<div class="node boss" style="--x:0px"><button class="chunk" type="button" data-boss="${ui}" aria-label="Desafío de la unidad ${ui+1}"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30l3-18 8 8 3-12 3 12 8-8 3 18z" fill="${S.crown[ui]?"#fff":"none"}" stroke="#1d1a2e" stroke-width="3" stroke-linejoin="round"/></svg></button><span>Desafío de la unidad</span></div></div><div style="text-align:center;margin-top:16px"><button class="sec chunk" type="button" data-reset="${ui}">Reiniciar unidad</button></div></div>`}).join("");
+  show("path");
+  const c=document.querySelector(".node.cur");if(c)c.scrollIntoView({block:"center"});
+}
+
+// ---------- Motor de juego (teoría, preguntas, calculadora y simulador comparten la pantalla «play»)
+let G=null;
+function prep(x){return x.o?{...x,op:shuf(x.o.map((v,k)=>({x:v,ok:k===0})))}:{...x}}
+function startLesson(ui,li,skip){
+  const l=U[ui].L[li];setC(U[ui].c);
+  G={kind:"lesson",ui,li,title:`Unidad ${ui+1} · ${l.n}`,cards:l.t,ci:skip?l.t.length:0,items:shuf(l.q.map((_,k)=>prep(BYID[`${ui}.${li}.${k}`]))),i:0,first:{},retry:new Set,hints:true,xp:0};
+  G.n=G.items.length;draw();
+}
+function startBoss(ui){
+  setC(U[ui].c);
+  const all=Object.values(BYID).filter(x=>x.u===ui);
+  G={kind:"boss",ui,title:`Desafío · ${U[ui].n}`,cards:[],ci:0,items:shuf(all).slice(0,12).map(prep),i:0,first:{},retry:new Set,hints:false,xp:0};G.n=G.items.length;draw();
+}
+function startFal(){
+  setC("#7ee2a8");
+  G={kind:"fal",title:"Mis fallos",cards:[],ci:0,items:shuf(S.fal.map(id=>BYID[id])).slice(0,10).map(prep),i:0,first:{},retry:new Set,hints:true,xp:0};G.n=G.items.length;draw();
+}
+function startExam(){
+  setC("#ff8f7a");
+  const items=shuf(MD.EX.flatMap((n,ui)=>shuf(Object.values(BYID).filter(x=>x.u===ui&&x.o)).slice(0,n))).map(prep);
+  G={kind:"exam",title:`Simulacro · ${MD.n}`,cards:[],ci:0,items,i:0,first:{},retry:new Set,hints:false,xp:0};G.n=G.items.length;draw();
+}
+function openExam(){
+  const t=MD.EX.reduce((a,b)=>a+b,0);
+  $("exlead").textContent=`${t} preguntas tipo test de todas las unidades, sin pistas y sin repetir las falladas. Se aprueba con un 70% (${Math.ceil(t*.7)} aciertos). Al final verás tu nota por unidad. El reparto es el de este simulacro, no el oficial del examen.`;
+  $("exdist").innerHTML=MD.EX.map((n,i)=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:10px;font-weight:700;font-size:14px;margin-top:6px"><span>${i+1}. ${esc(U[i].n)}</span><span>${n}</span></div>`).join("");
+  show("exam");
+}
+function startCalc(ui){
+  setC(U[ui].c);
+  G={kind:"calc",ui,title:`Calculadora · ${U[ui].n}`,cards:[],ci:0,items:shuf(P[ui]).slice(0,5).map(([t,r,u,d,e],k)=>({id:`calc${k}`,t,r,u,d,e})),i:0,first:{},retry:new Set,hints:false,xp:0};G.n=G.items.length;draw();
+}
+
+function dots(n,i){$("pdots").innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<i?"d":k===i?"n":""}"></i>`).join("")}
+function fbHide(){$("pfb").style.display="none"}
+function fbShow(ok,h,s,e){$("pfb").style.background=ok?"#7ee2a8":"#ff9b9b";$("pfbh").textContent=h;$("pfbs").textContent=s||"";$("pfbe").textContent=e||"";$("pfb").style.display="block"}
+function setChart(g){$("pchart").innerHTML=chart(g);$("pchart").style.display=g?"block":"none"}
+
+function draw(){
+  show("play");fbHide();$("ptitle").textContent=G.title;$("pnote").textContent="";
+  if(G.ci<G.cards.length){ // tarjetas de teoría
+    const [t,txt,g]=G.cards[G.ci],last=G.ci===G.cards.length-1;
+    $("pstep").textContent=`Aprende ${G.ci+1} de ${G.cards.length}`;dots(G.cards.length,G.ci);
+    $("pnum").textContent="Teoría";setChart(g);
+    $("pbody").innerHTML=`<div class="qt" style="margin-bottom:6px">${esc(t)}</div><div class="lt">${rich(txt)}</div>`;
+    $("pctl").innerHTML="";
+    $("pact").innerHTML=(G.ci?`<button class="sec chunk" type="button" data-p="prev">Anterior</button>`:"")+(G.kind==="lesson"&&S.done[lkey(G.ui,G.li)]>0?`<button class="sec chunk" type="button" data-p="skip">Saltar teoría</button>`:"")+`<button class="go chunk" type="button" data-p="nextcard">${last?"Empezar preguntas":"Siguiente"}</button>`;
+    return;
+  }
+  const q=G.items[G.i];G.sel=null;G.h=[];G.done=false;
+  $("pstep").textContent=`${Math.min(G.i+1,G.items.length)} de ${G.items.length}`;dots(G.items.length,G.i);
+  $("pnum").textContent=G.retry.has(G.i)?"Repaso":G.kind==="calc"||q.r!=null?"Calcula":"Pregunta";
+  setChart(q.g);$("pbody").innerHTML=`<div class="qt">${esc(q.t)}</div>`;
+  if(q.o){
+    $("pctl").innerHTML=(G.hints?`<div class="hrow"><button class="hint chunk" type="button" data-p="hint">Pista <i id="hleft">2</i></button></div>`:"")+`<div id="opts"></div>`;
+    opts();
+  }else{
+    $("pctl").innerHTML=`<form class="ans" id="pform"><input id="pin" inputmode="decimal" autocomplete="off" placeholder="Tu resultado" aria-label="Tu resultado"><span>${esc(q.u||"")}</span></form>`;
+    $("pnote").textContent="Usa coma para los decimales. Se acepta un margen del 1% por redondeos.";
+    $("pin").addEventListener("input",()=>{$("chk").disabled=!$("pin").value.trim()});
+    $("pform").addEventListener("submit",e=>{e.preventDefault();check()});
+  }
+  $("pact").innerHTML=`<button class="go chunk" id="chk" type="button" data-p="check" disabled>Comprobar</button>`;
+  if(!q.o)$("pin").focus({preventScroll:true});
+}
+function opts(){
+  const q=G.items[G.i];
+  $("opts").innerHTML=q.op.map((o,k)=>{let c="";if(G.done){if(o.ok)c=" good";else if(k===G.sel)c=" bad"}else if(k===G.sel)c=" sel";if(G.h.includes(k))c+=" x";
+    return `<button class="opt chunk${c}" type="button" data-k="${k}"${G.done||G.h.includes(k)?" disabled":""}><b>${L[k]}</b><span>${esc(o.x)}</span></button>`}).join("");
+  const hl=$("hleft");if(hl){hl.textContent=2-G.h.length;hl.parentElement.disabled=G.done||G.h.length>=2}
+}
+function num(s){s=String(s).replace(/[\s€$%]/g,"").replace("−","-");if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");return s===""?NaN:Number(s)}
+function check(){
+  if(G.done)return;const q=G.items[G.i];let ok;
+  if(q.o){if(G.sel==null)return;ok=q.op[G.sel].ok}
+  else{const v=num($("pin").value);if(isNaN(v)){$("pin").focus();return}ok=Math.abs(v-q.r)<=Math.max(Math.abs(q.r)*.01,.5*Math.pow(10,-q.d));$("pin").disabled=true}
+  G.done=true;const re=G.retry.has(G.i);
+  if(!re&&!(q.id in G.first)){G.first[q.id]=ok;if(ok)G.xp+=G.h.length?5:10}
+  if(BYID[q.id]){if(ok){if(G.kind==="fal")delF(q.id)}else addF(q.id)}
+  if(!ok&&!re&&G.kind!=="fal"&&G.kind!=="boss"&&G.kind!=="exam"){G.items.push(q);G.retry.add(G.items.length-1)}
+  if(q.o)opts();
+  const right=q.o?`Correcta: ${q.op.find(z=>z.ok).x}`:`Resultado: ${fmt(q.r,q.d)}${q.u?" "+q.u:""}`;
+  fbShow(ok,ok?["¡Bien!","¡Correcto!","¡Eso es!"][Math.floor(Math.random()*3)]:"Casi",ok&&q.o?"":right,q.e+(!ok&&!re&&G.kind!=="fal"&&G.kind!=="boss"&&G.kind!=="exam"?" Volverá a salir al final de la lección.":""));
+  $("pact").innerHTML=`<button class="go chunk" type="button" data-p="next">${G.i===G.items.length-1?"Ver resultado":"Continuar"}</button>`;
+  $("pact").firstChild.focus({preventScroll:true});
+}
+function next(){if(G.i<G.items.length-1){G.i++;draw()}else finish()}
+
+const MSG=[[1,"¡Pleno!","Ni una mancha."],[.9,"¡Muy bien!","Dominas esta parte."],[.7,"Superada","Repasa los fallos y vuelve a por las tres estrellas."],[.5,"Casi","Te falta poco para el 70%. Relee la teoría y repite."],[0,"Toca repasar","Sin drama: vuelve a leer las tarjetas y repite la lección."]];
+function finish(){
+  const ids=Object.keys(G.first),ok=ids.filter(i=>G.first[i]).length,n=ids.length,r=n?ok/n:0;
+  const m=MSG.find(x=>r>=x[0]);let sub=m[2],stars=0,bonus=0;
+  if(G.kind==="lesson"){
+    stars=r>=1?3:r>=.9?2:r>=.7?1:0;const k=lkey(G.ui,G.li);
+    if(stars)S.done[k]=Math.max(S.done[k]||0,stars);
+    else sub+=" Necesitas un 70% para desbloquear la siguiente.";
+  }else if(G.kind==="boss"){
+    if(r>=.8){S.crown[G.ui]=1;U[G.ui].L.forEach((_,li)=>{const k=lkey(G.ui,li);S.done[k]=Math.max(S.done[k]||0,1)});sub="Corona conseguida: unidad completada."}
+    else sub="Para la corona hace falta un 80%. Repasa las lecciones de la unidad y vuelve.";
+  }else if(G.kind==="fal")sub=`Quedan ${S.fal.length} preguntas en tu lista.`;
+  else if(G.kind==="exam")sub=r>=.7?`Aprobado: ${ok} aciertos de ${n}. Las falladas pasan a «Mis fallos».`:`Suspenso: hacían falta ${Math.ceil(n*.7)} aciertos. Mira tu nota por unidad y repasa las más flojas.`;
+  if(G.kind==="exam"){const t=U.map(()=>[0,0]);G.items.forEach(q=>{t[q.u][1]++;if(G.first[q.id])t[q.u][0]++});
+    $("bymod").innerHTML=`<strong class="f" style="font-size:20px;display:block;margin-bottom:8px">Nota por unidad</strong>`+t.map(([a,b],i)=>{const p=b?a/b:0;return b?`<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,160px) 44px;gap:10px;align-items:center;font-weight:700;font-size:14px;padding:3px 0"><span>${i+1}. ${esc(U[i].n)}</span><span class="bar" style="height:12px"><i style="width:${p*100}%;background:${p>=.7?"var(--ok)":p>=.5?"var(--y)":"var(--ko)"}"></i></span><span>${a}/${b}</span></div>`:""}).join("");
+    $("bymod").style.display="block"}else $("bymod").style.display="none";
+  save();
+  $("nota").innerHTML=`${ok}/${n}`+(G.kind==="lesson"?`<small>${"★".repeat(stars)}${"☆".repeat(3-stars)}</small>`:"");
+  $("verd").textContent=G.kind==="boss"&&r>=.8?"¡Corona!":G.kind==="exam"?(r>=.7?"¡Aprobado!":"Suspenso"):m[1];$("sub").textContent=sub;
+  $("sbox").style.background=r>=.7?"#7ee2a8":r>=.5?"#ffd23f":"#ff9b9b";
+  const bad=G.items.filter((q,i)=>!G.retry.has(i)&&G.first[q.id]===false);
+  $("list").innerHTML=bad.length?`<h3 class="f" style="font-size:22px;margin-bottom:12px">Para repasar</h3>`+bad.map(q=>`<div class="it b"><h3>${esc(q.t)}</h3><p class="ok">${q.o?esc(q.o[0]):`${fmt(q.r,q.d)} ${esc(q.u||"")}`}</p><p class="why">${esc(q.e)}</p></div>`).join(""):"";
+  const nx=G.kind==="lesson"&&stars?LES.findIndex(([u,l])=>u===G.ui&&l===G.li)+1:0;
+  const A=G.kind==="lesson"?[nx&&nx<LES.length?["nextles","Siguiente lección"]:null,["path","Volver al camino"],["again","Repetir lección"]].filter(Boolean):G.kind==="boss"?[["path","Volver al camino"],["again","Repetir desafío"]]:G.kind==="calc"?[["again","Otra ronda"],["calc","Otra unidad"]]:G.kind==="exam"?[["again","Otro examen"],["fal","Ir a mis fallos"],["menu","Volver al menú"]]:[S.fal.length?["again","Seguir repasando"]:null,["menu","Volver al menú"]].filter(Boolean);
+  $("acts").innerHTML=A.map(([k,t])=>`<button class="chunk" type="button" data-a="${k}">${t}</button>`).join("");
+  show("res");if(r>=.7)confetti();
+}
+function again(){const k=G.kind;if(k==="lesson")startLesson(G.ui,G.li,true);else if(k==="boss")startBoss(G.ui);else if(k==="calc")startCalc(G.ui);else if(k==="fal")startFal();else if(k==="sim")startSim();else if(k==="exam")startExam()}
+
+// ---------- Calculadora: lista de unidades
+function openCalc(){$("calcsub")&&0;$("cgrid").innerHTML=U.map((u,i)=>!P[i].length?"":`<button class="mod chunk" type="button" data-calc="${i}" style="--mc:${u.c}"><b>${i+1}</b><span>${esc(u.n)}<em>${P[i].length} ejercicios</em></span></button>`).join("");show("calc")}
+
+// ---------- Simulador
+let Z=null;
+function startSim(){setC("#ff8f7a");Z={list:shuf(SIM).slice(0,5),i:0,pts:0,max:0,R:0,log:[]};G={kind:"sim"};simDraw()}
+function simLines(s,step){
+  const h=[];if(s.h)h.push(...s.h.map(x=>[...x,"#7c5cff"]));
+  if(step>=1&&s.d!=="none")h.push([s.e,`Entrada ${px(s.e)}`,"#1d1a2e"]);
+  if(step===1)Z.so.forEach((o,k)=>h.push([o[0],`${L[k]} ${px(o[0])}`,"#ff5d5d"]));
+  if(step>=2&&s.d!=="none"){h.push([s.st[s.ok][0],`Stop ${px(s.st[s.ok][0])}`,"#ff5d5d"]);h.push([s.tg,`Objetivo ${px(s.tg)}`,"#1fb86a"])}
+  return h;
+}
+function simChart(s,step,k){const v=k==null?s.v:s.v.concat(s.f.slice(0,k));return{v,tall:1,n:k==null?0:s.v.length+s.f.length,h:simLines(s,step),vol:s.vol?(k==null?s.vol:s.vol.concat(Array(k).fill(null))).slice(0,v.length):null,o:s.o||null,now:k==null?null:s.v.length-.5}}
+function simDraw(){
+  const s=Z.list[Z.i];Z.step=0;Z.acct=[5000,10000,20000,25000][Math.floor(Math.random()*4)];Z.risk=[0.5,1,2][Math.floor(Math.random()*3)];Z.rd=Z.acct*Z.risk/100;Z.so=shuf(s.st?s.st.map((x,k)=>[...x,k===s.ok]):[]);
+  show("play");fbHide();$("ptitle").textContent="Simulador · EUR/USD";$("pstep").textContent=`Situación ${Z.i+1} de ${Z.list.length}`;dots(Z.list.length,Z.i);
+  $("pnum").textContent="1 · Decide";setChart(simChart(s,0));
+  $("pbody").innerHTML=`<div class="qt" style="margin-bottom:6px">${esc(s.n)}</div><div class="lt"><p>${esc(s.ctx)}</p><p>Cuenta de ${fmt(Z.acct,0)} $. Riesgo máximo por operación: ${fmt(Z.risk,1)}%. ¿Qué haces?</p></div>`;
+  $("pctl").innerHTML=`<div id="opts">${[["buy","Comprar"],["sell","Vender"],["none","No operar"]].map(([k,t],i)=>`<button class="opt chunk" type="button" data-sd="${k}"><b>${L[i]}</b><span>${t}</span></button>`).join("")}</div>`;
+  $("pact").innerHTML="";$("pnote").textContent="Velas generadas para el ejercicio; no son precios reales.";
+}
+function simDecide(k){
+  const s=Z.list[Z.i],ok=k===s.d;Z.max++;if(ok)Z.pts++;
+  document.querySelectorAll("[data-sd]").forEach(b=>{b.disabled=true;if(b.dataset.sd===s.d)b.classList.add("good");else if(b.dataset.sd===k)b.classList.add("bad")});
+  const name={buy:"comprar",sell:"vender",none:"no operar"}[s.d];
+  fbShow(ok,ok?"Buena decisión":`Lo mejor era ${name}`,"",s.why+(s.d!=="none"&&!ok?" Seguimos con la operación correcta para practicar el resto.":""));
+  $("pact").innerHTML=`<button class="go chunk" type="button" data-p="${s.d==="none"?"simreveal":"simstop"}">${s.d==="none"?"Ver qué pasó":"Elegir el stop"}</button>`;
+}
+function simStop(){
+  const s=Z.list[Z.i];Z.step=1;fbHide();$("pnum").textContent="2 · Stop";setChart(simChart(s,1));
+  $("pbody").innerHTML=`<div class="qt">Entras ${s.d==="buy"?"comprando":"vendiendo"} en ${px(s.e)}. ¿Dónde pones el stop loss?</div>`;
+  $("pctl").innerHTML=`<div id="opts">${Z.so.map((o,k)=>`<button class="opt chunk" type="button" data-ss="${k}"><b>${L[k]}</b><span>${px(o[0])} · ${Math.round(Math.abs(o[0]-s.e)/1e-4)} pips</span></button>`).join("")}</div>`;
+  $("pact").innerHTML="";
+}
+function simPickStop(k){
+  const o=Z.so[k],ok=o[2];Z.max++;if(ok)Z.pts++;
+  document.querySelectorAll("[data-ss]").forEach((b,i)=>{b.disabled=true;if(Z.so[i][2])b.classList.add("good");else if(i===k)b.classList.add("bad")});
+  fbShow(ok,ok?"Stop bien colocado":"Ese stop no es el mejor",ok?"":`Mejor: ${px(Z.so.find(x=>x[2])[0])}`,o[1]+(ok?"":` La buena: ${Z.so.find(x=>x[2])[1]}`));
+  $("pact").innerHTML=`<button class="go chunk" type="button" data-p="simsize">Calcular el tamaño</button>`;
+}
+function simSize(){
+  const s=Z.list[Z.i],pips=Math.round(Math.abs(s.st[s.ok][0]-s.e)/1e-4);Z.step=2;Z.pips=pips;fbHide();$("pnum").textContent="3 · Tamaño";setChart(simChart(s,2));
+  const tp=Math.round(Math.abs(s.tg-s.e)/1e-4);
+  $("pbody").innerHTML=`<div class="qt">Stop a ${pips} pips y objetivo a ${tp} pips (${fmt(tp/pips,2)}R). Con ${fmt(Z.acct,0)} $ y un riesgo del ${fmt(Z.risk,1)}% (${fmt(Z.rd,0)} $), ¿cuántos lotes abres?</div>`;
+  $("pctl").innerHTML=`<form class="ans" id="pform"><input id="pin" inputmode="decimal" autocomplete="off" placeholder="Lotes" aria-label="Lotes"><span>lotes</span></form>`;
+  $("pform").addEventListener("submit",e=>{e.preventDefault();simCheckSize()});
+  $("pact").innerHTML=`<button class="go chunk" type="button" data-p="simchk">Comprobar</button>`;$("pin").focus({preventScroll:true});
+}
+function simCheckSize(){
+  const v=num($("pin").value);if(isNaN(v))return;const r=Z.rd/(Z.pips*10),ok=Math.abs(v-r)<=Math.max(r*.01,.005);Z.max++;if(ok)Z.pts++;$("pin").disabled=true;
+  fbShow(ok,ok?"Tamaño correcto":"Tamaño incorrecto",`Resultado: ${fmt(r,2)} lotes`,`${fmt(Z.rd,0)} $ de riesgo / (${Z.pips} pips × 10 $ por pip y lote) = ${fmt(r,2)} lotes.`);
+  $("pact").innerHTML=`<button class="go chunk" type="button" data-p="simreveal">Ver qué pasa</button>`;
+}
+function simOutcome(s){
+  if(s.d==="none")return null;const st=s.st[s.ok][0],b=s.d==="buy";
+  for(let k=0;k<s.f.length;k++){const[,h,l]=s.f[k];const hitS=b?l<=st:h>=st,hitT=b?h>=s.tg:l<=s.tg;if(hitS)return{k,R:-1};if(hitT)return{k,R:Math.abs(s.tg-s.e)/Math.abs(st-s.e)}}
+  const c=s.f[s.f.length-1][3];return{k:s.f.length-1,R:(b?c-s.e:s.e-c)/Math.abs(st-s.e)};
+}
+function simReveal(){
+  const s=Z.list[Z.i],out=simOutcome(s);fbHide();$("pctl").innerHTML="";$("pact").innerHTML="";$("pnum").textContent="4 · Resultado";
+  const end=out?out.k+1:s.f.length,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;let k=rm?end:0;
+  const tick=()=>{setChart(simChart(s,2,k));if(k<end){k++;setTimeout(tick,160)}else done()};
+  const done=()=>{
+    let h,t;if(!out){h="Bien hecho esperando";t="Mira lo que hizo el precio después: no había ventaja clara en esa situación."}
+    else{Z.R+=out.R;h=out.R>0?`Objetivo alcanzado: +${fmt(out.R,1)}R (+${fmt(out.R*Z.rd,0)} $)`:`Stop alcanzado: −1R (−${fmt(Z.rd,0)} $)`;t=out.R>0?"Has ganado lo previsto con un riesgo controlado.":"Perder siguiendo el plan es parte del juego: el setup era bueno y la pérdida fue la prevista. Repetido muchas veces, eso es lo que da ventaja."}
+    Z.log.push([s.n,out?out.R:null]);
+    fbShow(!out||out.R>0,h,"",t);
+    $("pact").innerHTML=`<button class="go chunk" type="button" data-p="simnext">${Z.i===Z.list.length-1?"Ver resumen":"Siguiente situación"}</button>`;
+  };
+  $("pbody").innerHTML=`<div class="qt">${out?"Las velas avanzan…":"Esto es lo que pasó después."}</div>`;$("pchart").scrollIntoView({block:"start",behavior:rm?"auto":"smooth"});tick();
+}
+function simNext(){$("bymod").style.display="none";
+  if(Z.i<Z.list.length-1){Z.i++;simDraw();return}
+  const r=Z.pts/Z.max;save();
+  $("nota").textContent=`${Z.pts}/${Z.max}`;$("verd").textContent=r>=.9?"Proceso impecable":r>=.7?"Buen trader":r>=.5?"Vas aprendiendo":"Toca practicar";
+  $("sub").textContent=`Decisiones acertadas: ${Z.pts} de ${Z.max}. Resultado simulado: ${Z.R>=0?"+":""}${fmt(Z.R,1)}R.`;
+  $("sbox").style.background=r>=.7?"#7ee2a8":r>=.5?"#ffd23f":"#ff9b9b";
+  $("list").innerHTML=`<h3 class="f" style="font-size:22px;margin-bottom:12px">Tus operaciones</h3>`+Z.log.map(([n,R])=>`<div class="it ${R==null||R>0?"g":"b"}"><h3>${esc(n)}</h3><p>${R==null?"Sin operar":R>0?`+${fmt(R,1)}R`:"−1R"}</p></div>`).join("")+`<p class="note">Fíjate en que una buena decisión puede acabar en pérdida: el trading se juzga por el proceso y por muchas operaciones, no por una.</p>`;
+  $("acts").innerHTML=[["again","Otra sesión"],["prac","Volver a práctica"]].map(([k,t])=>`<button class="chunk" type="button" data-a="${k}">${t}</button>`).join("");
+  show("res");if(r>=.7)confetti();
+}
+
+// ---------- Glosario
+function glo(){const q=$("gq").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const n=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const r=GL.filter(([t,d])=>!q||n(t).includes(q)||n(d).includes(q));$("gl").innerHTML=r.length?r.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join(""):"<dd>No hay ningún término con esa palabra.</dd>"}
+
+// ---------- Mis fallos
+function openFal(){
+  const n=S.fal.length;
+  $("falh").textContent=n?`Tienes ${n} pregunta${n>1?"s":""} pendiente${n>1?"s":""}`:"Lista limpia";
+  $("fall").textContent=n?"Rondas de hasta 10 preguntas. Cada acierto quita esa pregunta de la lista; si fallas, se queda.":"Aquí aparecerán las preguntas que falles en las lecciones y los desafíos.";
+  const c=U.map(()=>0);S.fal.forEach(id=>c[BYID[id].u]++);const mx=Math.max(1,...c);
+  $("falmods").innerHTML=n?`<strong class="f" style="font-size:20px">Por unidad</strong>`+c.map((v,i)=>v?`<div style="display:grid;grid-template-columns:minmax(0,1fr) 110px 28px;gap:10px;align-items:center;font-weight:700;font-size:14px;margin-top:6px"><span>${i+1}. ${esc(U[i].n)}</span><span class="bar" style="height:12px"><i style="width:${v/mx*100}%;background:#ff9b9b"></i></span><span>${v}</span></div>`:"").join(""):`<strong class="f" style="font-size:20px">Nada que repasar</strong><p style="margin:6px 0 0;font-weight:700">Haz alguna lección y vuelve.</p>`;
+  $("falgo").disabled=!n;$("falclr").style.display=n?"":"none";show("fal");
+}
+
+// ---------- Gráfico de velas en SVG
+// v: velas [apertura,máximo,mínimo,cierre] (null = hueco), h: líneas horizontales, t: líneas de tendencia,
+// a: etiquetas [índice, precio, texto, u|d|l|r], ml: líneas sobre el precio [valores, color, nombre],
+// vol: volumen, o: oscilador 0-100, m: panel MACD {l, s, hb}
+function chart(g){
+  if(!g)return"";
+  const v=g.v,n=v.length,W=640,pad=12,lab=g.o?44:14,P2=g.o||g.m;
+  const PH=g.tall?330:250,VH=g.vol?60:0,OH=P2?130:0,gap=14,vy=pad+PH+gap,oy=vy+(g.vol?VH+gap:0),H=(P2?oy+OH:g.vol?vy+VH:pad+PH)+pad;
+  const vv=v.filter(Boolean);let lo=Math.min(...vv.map(c=>c[2])),hi=Math.max(...vv.map(c=>c[1]));
+  (g.h||[]).forEach(([y])=>{lo=Math.min(lo,y);hi=Math.max(hi,y)});
+  (g.ml||[]).forEach(([a])=>a.forEach(y=>{if(y!=null){lo=Math.min(lo,y);hi=Math.max(hi,y)}}));
+  const N=Math.max(n,g.n||0),m=(hi-lo)*(g.a?.14:.06);lo-=m;hi+=m;
+  const cw=(W-pad-lab)/N,X=i=>pad+cw*(i+.5),Y=p=>pad+(hi-p)/(hi-lo)*PH,f=x=>x.toFixed(1),bw=Math.min(Math.max(cw*.6,2),60);
+  const T=(x,y,t,c,anc,sz)=>{const w=String(t).length*(sz||18)*.56;anc=anc||"start";if(anc==="middle"){if(x-w/2<2){x=2;anc="start"}else if(x+w/2>W-2){x=W-2;anc="end"}}else if(anc==="start"&&x+w>W-2){x=W-2;anc="end"}else if(anc==="end"&&x-w<2){x=2;anc="start"}return `<text x="${f(x)}" y="${f(y)}" font-size="${sz||18}" font-weight="800" fill="${c||"#1d1a2e"}" text-anchor="${anc}" stroke="#fff" stroke-width="5" paint-order="stroke">${esc(t)}</text>`};let late="";
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de velas generadas" font-family="Nunito,sans-serif">`;
+  if(g.now!=null)s+=`<rect x="${f(X(g.now))}" y="${pad}" width="${f(W-lab-X(g.now))}" height="${PH}" fill="#fff6d6"/><line x1="${f(X(g.now))}" x2="${f(X(g.now))}" y1="${pad}" y2="${pad+PH}" stroke="#615c78" stroke-dasharray="4 4"/>`;
+  (g.t||[]).forEach(([a,pa,b,pb,e])=>{const k=(pb-pa)/(b-a),z=e??b;s+=`<line x1="${f(X(a))}" y1="${f(Y(pa))}" x2="${f(X(z))}" y2="${f(Y(pa+k*(z-a)))}" stroke="#7c5cff" stroke-width="3" stroke-linecap="round"/>`});
+  (g.h||[]).forEach(([y,t,col])=>{const c=col||"#7c5cff";s+=`<line x1="${pad}" x2="${W-lab}" y1="${f(Y(y))}" y2="${f(Y(y))}" stroke="${c}" stroke-width="2.5" stroke-dasharray="8 6"/>`;if(t)late+=T(pad+4,Y(y)-7,t,col&&col!=="#7c5cff"?c:"#1d1a2e")});
+  v.forEach((cd,i)=>{if(!cd)return;const[o,h,l,c]=cd,x=X(i),y1=Y(Math.max(o,c)),y2=Y(Math.min(o,c));s+=`<line x1="${f(x)}" x2="${f(x)}" y1="${f(Y(h))}" y2="${f(Y(l))}" stroke="#1d1a2e" stroke-width="2"/><rect x="${f(x-bw/2)}" y="${f(y1)}" width="${f(bw)}" height="${f(Math.max(y2-y1,2))}" fill="${c>=o?"#1fb86a":"#ff5d5d"}" stroke="#1d1a2e" stroke-width="1.5"/>`});
+  (g.ml||[]).forEach(([a,c,nm],k)=>{let seg=[],out="";a.forEach((y,i)=>{if(y==null){if(seg.length)out+=`<polyline fill="none" stroke="${c}" stroke-width="3" points="${seg.join(" ")}"/>`;seg=[]}else seg.push(f(X(i))+","+f(Y(y)))});if(seg.length)out+=`<polyline fill="none" stroke="${c}" stroke-width="3" points="${seg.join(" ")}"/>`;s+=out;if(!(g.ml.slice(0,k).some(z=>z[2]===nm||z[1]===c)))s+=T(pad+4,pad+20+k*22,nm,c,"start",17)});
+  s+=late;
+  (g.a||[]).forEach(([i,p,t,sd])=>{const x=X(i),y=Y(p);
+    if(sd==="u")s+=`<circle cx="${f(x)}" cy="${f(y-5)}" r="3" fill="#7c5cff"/>`+T(x,y-14,t,"#1d1a2e","middle");
+    else if(sd==="d")s+=`<circle cx="${f(x)}" cy="${f(y+5)}" r="3" fill="#7c5cff"/>`+T(x,y+26,t,"#1d1a2e","middle");
+    else if(sd==="r")s+=`<line x1="${f(x+bw/2+2)}" x2="${f(x+bw/2+12)}" y1="${f(y)}" y2="${f(y)}" stroke="#7c5cff" stroke-width="2"/>`+T(x+bw/2+16,y+6,t,"#1d1a2e","start",17);
+    else s+=`<line x1="${f(x-bw/2-2)}" x2="${f(x-bw/2-12)}" y1="${f(y)}" y2="${f(y)}" stroke="#7c5cff" stroke-width="2"/>`+T(x-bw/2-16,y+6,t,"#1d1a2e","end",17)});
+  if(g.vol){const mx=Math.max(...g.vol.filter(x=>x!=null));s+=`<text x="${pad}" y="${vy+12}" font-size="14" font-weight="800" fill="#615c78">Volumen</text>`;g.vol.forEach((x,i)=>{if(x==null)return;const hh=x/mx*(VH-16);s+=`<rect x="${f(X(i)-bw/2)}" y="${f(vy+VH-hh)}" width="${f(bw)}" height="${f(hh)}" fill="#a8b8ff" stroke="#1d1a2e" stroke-width="1"/>`})}
+  if(P2)s+=`<rect x="${pad}" y="${oy}" width="${W-pad-lab}" height="${OH}" fill="#f4f1ff" stroke="#1d1a2e" stroke-width="1.5" rx="6"/>`;
+  if(g.o){const O=g.o,ov=O.v.filter(x=>x!=null),omn=O.auto?Math.min(...ov)*.9:0,omx=O.auto?Math.max(...ov)*1.08:100,Yo=val=>oy+8+(omx-val)/(omx-omn)*(OH-16);
+    if(O.v2)s+=`<polyline fill="none" stroke="#ff8f3a" stroke-width="3" points="${O.v2.map((x,i)=>x==null?"":f(X(i))+","+f(Yo(x))).filter(Boolean).join(" ")}"/>`;
+    if(O.t)s+=`<line x1="${f(X(O.t[0]))}" y1="${f(Yo(O.t[1]))}" x2="${f(X(O.t[2]))}" y2="${f(Yo(O.t[3]))}" stroke="#ff5d5d" stroke-width="3"/>`;(O.lv||[]).forEach(Lv=>{s+=`<line x1="${pad}" x2="${W-lab}" y1="${f(Yo(Lv))}" y2="${f(Yo(Lv))}" stroke="#615c78" stroke-dasharray="4 4"/><text x="${W-lab+6}" y="${f(Yo(Lv)+5)}" font-size="16" fill="#615c78">${Lv}</text>`});s+=`<polyline fill="none" stroke="#7c5cff" stroke-width="3" stroke-linejoin="round" points="${O.v.map((x,i)=>x==null?"":f(X(i))+","+f(Yo(x))).filter(Boolean).join(" ")}"/><text x="${pad+6}" y="${oy+18}" font-size="15" font-weight="800" fill="#1d1a2e">${esc(O.n||"")}</text>`}
+  if(g.m){const M=g.m,all=[...M.l,...M.s,...M.hb].filter(x=>x!=null),a=Math.max(...all.map(Math.abs))*1.1,Ym=y=>oy+OH/2-y/a*(OH/2-8);
+    s+=`<line x1="${pad}" x2="${W-lab}" y1="${f(Ym(0))}" y2="${f(Ym(0))}" stroke="#615c78" stroke-dasharray="4 4"/>`;
+    M.hb.forEach((y,i)=>{if(y==null)return;const y0=Ym(0),y1=Ym(y);s+=`<rect x="${f(X(i)-bw/2)}" y="${f(Math.min(y0,y1))}" width="${f(bw)}" height="${f(Math.max(Math.abs(y1-y0),1))}" fill="${y>=0?"#7ee2a8":"#ff9b9b"}"/>`});
+    [[M.l,"#7c5cff"],[M.s,"#ff8f3a"]].forEach(([arr,c])=>{s+=`<polyline fill="none" stroke="${c}" stroke-width="3" points="${arr.map((y,i)=>y==null?"":f(X(i))+","+f(Ym(y))).filter(Boolean).join(" ")}"/>`});
+    s+=T(pad+6,oy+20,"MACD","#7c5cff","start",15)+T(pad+62,oy+20,"Señal","#ff8f3a","start",15)+T(pad+118,oy+20,"Histograma","#615c78","start",15)}
+  return s+"</svg>";
+}
+
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const cv=$("fx"),x=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;
+  const cs=["#ffd23f","#ff5d5d","#7c5cff","#1fb86a","#8ccfff","#ffb4d9"];
+  const ps=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,v:2+Math.random()*4,s:5+Math.random()*7,r:Math.random()*6,w:(Math.random()-.5)*.2,c:cs[Math.floor(Math.random()*cs.length)]}));
+  let t=0;const step=()=>{x.clearRect(0,0,cv.width,cv.height);for(const p of ps){p.y+=p.v;p.x+=Math.sin(p.y/30);p.r+=p.w;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}if(++t<220)requestAnimationFrame(step);else x.clearRect(0,0,cv.width,cv.height)};step();
+}
+
+// ---------- Eventos
+function openPrac(){
+  $("plead").textContent=MD.SIM?"La calculadora entrena las cuentas que harás antes de cada operación. El simulador te pone delante de un gráfico: decides, pones el stop, calculas el tamaño y ves qué pasa después.":"La calculadora entrena los cálculos de cada unidad con ejercicios de respuesta numérica.";
+  $("calcsub").textContent=MD.calc;$("bsim").style.display=MD.SIM?"":"none";show("prac");
+}
+function go(t){if(t==="hub")return show("hub");if(t==="menu")return show("menu");if(t==="prac")return openPrac();if(t==="exam")return openExam();if(t==="glo"){$("gq").value="";$("gltitle").textContent=MD.glt||"Glosario";glo();return show("glo")}if(t==="path")return openPath();if(t==="fal")return openFal();if(t==="calc")return openCalc();if(t==="sim")return startSim()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+  if(d.go)return go(d.go);
+  if(d.mod){useMod(d.mod);save();return show("menu")}
+  if(d.les){const[u,l]=d.les.split(".").map(Number);return startLesson(u,l,false)}
+  if(d.boss)return startBoss(+d.boss);
+  if(d.reset!=null){if(!d.s){d.s=1;b.textContent="¿Seguro? Se borran estrellas, corona y fallos de la unidad. Pulsa otra vez";return}const u=+d.reset;U[u].L.forEach((_,li)=>delete S.done[lkey(u,li)]);delete S.crown[u];S.fal=S.fal.filter(id=>BYID[id].u!==u);save();return openPath()}
+  if(d.calc)return startCalc(+d.calc);
+  if(d.a){if(d.a==="again")return again();if(d.a==="nextles"){const k=LES.findIndex(([u,l])=>u===G.ui&&l===G.li)+1;return startLesson(...LES[k],false)}return go(d.a)}
+  if(d.k!=null&&!G.done){G.sel=+d.k;opts();$("chk").disabled=false;return}
+  if(d.sd)return simDecide(d.sd);
+  if(d.ss!=null)return simPickStop(+d.ss);
+  const p=d.p;if(!p)return;
+  if(p==="nextcard"){G.ci++;return draw()}
+  if(p==="prev"){G.ci--;return draw()}
+  if(p==="skip"){G.ci=G.cards.length;return draw()}
+  if(p==="hint"){const q=G.items[G.i];if(G.h.length>=2||G.done)return;const c=q.op.map((_,k)=>k).filter(k=>!q.op[k].ok&&!G.h.includes(k));const k=c[Math.floor(Math.random()*c.length)];G.h.push(k);if(G.sel===k){G.sel=null;$("chk").disabled=true}return opts()}
+  if(p==="check")return check();
+  if(p==="next")return next();
+  if(p==="simstop")return simStop();
+  if(p==="simsize")return simSize();
+  if(p==="simchk")return simCheckSize();
+  if(p==="simreveal")return simReveal();
+  if(p==="simnext")return simNext();
+});
+$("home").addEventListener("click",()=>{const cur=[...document.querySelectorAll("main section")].find(x=>x.style.display==="block");show(cur&&cur.id==="menu"?"hub":"menu")});
+$("exgo").addEventListener("click",startExam);
+$("falgo").addEventListener("click",startFal);
+$("gq").addEventListener("input",glo);
+$("falclr").addEventListener("click",()=>{if($("falclr").dataset.s){S.fal=[];save();delete $("falclr").dataset.s;$("falclr").textContent="Vaciar lista";openFal()}else{$("falclr").dataset.s=1;$("falclr").textContent="¿Seguro? Pulsa otra vez"}});
+document.addEventListener("keydown",e=>{if($("play").style.display!=="block"||e.target.tagName==="INPUT"||!G||G.kind==="sim"||G.ci<G.cards.length)return;const k="abcd".indexOf(e.key.toLowerCase());const q=G.items[G.i];if(k>-1&&q&&q.o&&!G.done&&k<q.op.length&&!G.h.includes(k)){G.sel=k;opts();$("chk").disabled=false}else if(e.key==="Enter"){const b=$("pact").querySelector("button");if(b&&!b.disabled)b.click()}});
+show("hub");
+}
+</script>
+</body>
+</html>
