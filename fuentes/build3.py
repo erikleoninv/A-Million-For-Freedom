@@ -70,7 +70,13 @@ def conv(units):
         out.append({"n":name,"c":COL[ui%10],"L":L})
     return out
 convP=lambda PS:[[[t,rd(r,d),u,d,e] for t,r,u,d,e in p] for p in PS]
-U_E=conv([U1,U2,U3,U4,U5,U6,U7,U8,U9,U10]); P_E=convP([P1,P2,P3,P4,P5,P6,P7,P8,P9,P10])
+from efa2_a import TOP as ETOP
+from efa2_b import NEW as ENEW
+_EU=[U1,U2,U3,U4,U5,U6,U7,U8,U9,U10]
+_EU=[(n,[(ln,c,list(q)+ETOP.get((ui,li),[])) for li,(ln,c,q) in enumerate(ls)]+ENEW.get(ui,[])) for ui,(n,ls) in enumerate(_EU)]
+U_E=conv(_EU); P_E=convP([P1,P2,P3,P4,P5,P6,P7,P8,P9,P10])
+for u in U_E:
+    for l in u["L"]: assert len(l["q"])>=10,(u["n"],l["n"],len(l["q"]))
 U_F=conv([F1,F2,F3,F4,F5,F6,F7,F8]); P_F=[[] for _ in U_F]
 for u in U_F:
     for l in u['L']: assert len(l['q'])==10,(u['n'],l['n'],len(l['q']))
