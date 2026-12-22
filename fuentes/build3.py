@@ -110,10 +110,10 @@ for _U,_D in ((U_F,long_fe.FUND),(U_E,long_fe.EFA)):
 MODS=[
  {"id":"fund","v":2,"n":"Fundamentos","ic":"1","lv":"Empieza aquí","c":"#7ee2a8","d":"Ahorro, presupuesto, inflación, interés compuesto, deudas, bancos e inversión básica.",
   "h":"Tus <span>finanzas</span> desde cero","lead":"Lo que nadie te enseña en el colegio: controlar tu dinero, entender la inflación y el interés compuesto, usar bien la deuda y dar tus primeros pasos como inversor.",
-  "calc":"Ejercicios de ahorro, inflación, interés compuesto, préstamos e inversión.","U":U_F,"P":P_F,"glt":"Glosario de finanzas personales","GL":sorted(gloss_fe.GL_F,key=lambda x:x[0].lower())},
+  "calc":"Ejercicios de ahorro, inflación, interés compuesto, préstamos e inversión.","U":U_F,"P":P_F,"EX":[7,6,6,6,6,7,6,6],"glt":"Glosario de finanzas personales","GL":sorted(gloss_fe.GL_F,key=lambda x:x[0].lower())},
  {"id":"trading","n":"Trading","ic":"2","lv":"Especialidad","c":"#a8b8ff","d":"De cero a avanzado: velas, soportes, indicadores, forex, gestión del riesgo y simulador de EUR/USD.",
   "h":"Trading de cero a <span>avanzado</span>","lead":"Avanza lección a lección: primero aprendes con tarjetas y gráficos, después lo pones a prueba. Cada lección superada desbloquea la siguiente.",
-  "calc":"Ejercicios por unidad: pips, margen, tamaño de posición, drawdown, esperanza… Escribes el número y se corrige al momento.","glt":"Diccionario del trader","U":U_T,"P":P_T,"SIM":SIM,"GL":sorted(GL,key=lambda x:x[0].lower())},
+  "calc":"Ejercicios por unidad: pips, margen, tamaño de posición, drawdown, esperanza… Escribes el número y se corrige al momento.","glt":"Diccionario del trader","U":U_T,"P":P_T,"EX":[5]*10,"SIM":SIM,"GL":sorted(GL,key=lambda x:x[0].lower())},
  {"id":"efa","n":"Certificación EFA","ic":"3","lv":"Nivel profesional","c":"#ffb37a","d":"Los 10 módulos de la guía EFA de EFPA España, con ejercicios de cálculo y simulacro de examen.",
   "h":"Prepara el <span>EFA</span>","lead":"Los 10 módulos de la certificación European Financial Advisor, basados en la guía V1/26. Las cifras normativas pueden cambiar: contrástalas con la guía vigente antes del examen.",
   "calc":"Ejercicios por módulo: capitalización, bonos, carteras, fondos, hipotecas, impuestos, jubilación…","U":U_E,"P":P_E,"glt":"Glosario EFA","GL":sorted(gloss_fe.GL_E,key=lambda x:x[0].lower()),"EX":EX},
