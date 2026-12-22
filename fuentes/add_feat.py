@@ -89,3 +89,68 @@ contBtn=function(){};
   else $("cont").style.display="none"}}
 """
 R('\n$("start").addEventListener(', JS3 + '\n$("start").addEventListener(')
+
+# --- Logros ampliados (con niveles) y estadísticas por unidad
+R('G.done=true;const re=G.retry.has(G.i);','G.done=true;const re=G.retry.has(G.i);track(q,ok,re);')
+R('const okF=id=>{const f=FD(S)[id]||{n:0};if(f.n>=GAPS.length)delF(id);',
+  'const okF=id=>{const f=FD(S)[id]||{n:0};if(f.n>=GAPS.length){delF(id);S.dom=(S.dom||0)+1;if(!S.fal.length)SX().vac=1}')
+R('#ach .a.on{background:color-mix(in srgb,var(--y) 28%,transparent)}',
+  '#ach .a.on{background:color-mix(in srgb,var(--y) 28%,transparent)}#ach details{border-top:2px solid color-mix(in srgb,var(--line) 15%,transparent);padding:8px 0}#ach summary{cursor:pointer;font-weight:800;font-size:15px;padding:4px 0}#ach summary span{color:var(--mut);font-weight:700}#ach .pb{height:6px;border:1.5px solid var(--line);border-radius:4px;margin-top:6px;overflow:hidden}#ach .pb i{display:block;height:100%;background:var(--y)}#ach .tr{display:inline-block;font-size:11px;font-weight:800;padding:1px 6px;border-radius:8px;border:1.5px solid var(--line);margin-left:4px}\n'
+  '#ustat{background:var(--card);padding:16px 18px;margin:18px 0 0}#ustat h3{margin:0 0 4px;font:700 20px Fredoka,sans-serif}#ustat p{margin:0 0 10px;font-weight:700;color:var(--mut);font-size:14px}#ustat .r{display:grid;grid-template-columns:minmax(0,1fr) 90px 42px;gap:8px;align-items:center;font-weight:700;font-size:14px;padding:3px 0}#ustat .b{height:10px;border:2px solid var(--line);border-radius:6px;overflow:hidden}#ustat .b i{display:block;height:100%}')
+R('<div class="big">\n<button class="chunk" type="button" data-go="path"','<div class="big">\n<button class="chunk" type="button" data-go="path"')
+JS4 = r"""
+// ---------- Seguimiento: rachas, cálculos y acierto por unidad
+const SX=()=>ST.sx||(ST.sx={s:0,b:0,c:0});
+function track(q,ok,re){
+  if(G.h&&G.h.length)G.hu=1;if(re)return;const x=SX();
+  x.s=ok?x.s+1:0;x.b=Math.max(x.b,x.s);if(!q.o&&ok&&G.kind==="calc")x.c++;
+  if(q.id in G.first||G.kind==="calc"||G.kind==="sim")return;
+  const st=q.mid?ST.m[q.mid]:S,id=q.qid||q.id,ui=q.u!=null?q.u:G.kind==="lesson"||G.kind==="boss"?G.ui:+String(id).split(".")[0];
+  if(!st||isNaN(ui))return;const us=st.us||(st.us={}),a=us[ui]||(us[ui]=[0,0]);a[1]++;if(ok)a[0]++;
+}
+// ---------- Logros con niveles
+const TIER=["Bronce","Plata","Oro"];
+function achDefs(){const L=[],tot=MODS.reduce((a,m)=>a+nLes(m),0),all=MODS.reduce((a,m)=>a+nDone(m),0),x=SX(),
+  dom=MODS.reduce((a,m)=>a+(ST.m[m.id].dom||0),0),plen=MODS.reduce((a,m)=>a+Object.values(ST.m[m.id].done).filter(v=>v>=3).length,0);
+  MODS.forEach(m=>{const st=ST.m[m.id],d=nDone(m),n=nLes(m),c=Object.keys(st.crown).length,u=m.U.length;
+    L.push(["Módulos",m.id+"_1",`Primeros pasos · ${m.n}`,"Supera la primera lección",d,[1]],["Módulos",m.id+"_h",`A mitad · ${m.n}`,"Supera la mitad de las lecciones",d,[Math.ceil(n/2)]],
+      ["Módulos",m.id+"_d",`${m.n} completado`,"Todas las lecciones del módulo",d,[n],1],["Módulos",m.id+"_c",`Corona total · ${m.n}`,"Todas las coronas del módulo",c,[u],1])});
+  L.push(["Dominio","dom","Memoria de acero","Preguntas falladas que acabas dominando tras sus repasos",dom,[10,50,200]],
+    ["Dominio","vac","Sin cuentas pendientes","Vacía por completo «Mis fallos» de un módulo",x.vac?1:0,[1]],
+    ["Dominio","ex","Aprobado EFA","Aprueba el simulacro EFA",ST.exPass?1:0,[1],1],["Dominio","ex85","Nivel experto EFA","Saca un 85% o más en el simulacro EFA",ST.ex85?1:0,[1],1],
+    ["Precisión","str","En racha","Aciertos seguidos sin fallar",x.b,[10,25,50]],["Precisión","plen","Plenos","Lecciones con tres estrellas",plen,[1,10,40]],
+    ["Precisión","pl","Sin ayudas","Lección perfecta sin usar pistas",x.pl?1:0,[1]],["Precisión","rp","Reto perfecto","Acierta las 5 del reto del día",x.rp?1:0,[1]],
+    ["Práctica","calc","Calculadora humana","Ejercicios de cálculo resueltos bien",x.c,[10,50,150]],
+    ["Constancia","r1","Primer reto","Completa un reto del día",ST.nreto||0,[1]],["Constancia","ret","Hábito","Retos del día completados",ST.nreto||0,[7,30,100]],
+    ["Constancia","les","Con ritmo","Lecciones superadas en todo el juego",all,[10,50,100]],["Constancia","fin","A Million for Freedom","Todas las lecciones del juego",all,[tot],1]);
+  return L.map(([g,k,t,d,v,goals,big])=>{let lv=0;goals.forEach((q,i)=>{if(v>=q)lv=i+1});return{g,k,t,d,v,goals,big,lv}})}
+function achCheck(silent){const got=ST.ach2||(ST.ach2={}),nw=[];
+  achDefs().forEach(a=>{if(a.lv>(got[a.k]||0)){got[a.k]=a.lv;nw.push(a)}});
+  if(!nw.length)return;save();if(silent)return;
+  const a=nw.find(z=>z.big)||nw[nw.length-1],tier=a.goals.length>1?` (${TIER[a.lv-1]})`:"",more=nw.length>1?` +${nw.length-1} más`:"";
+  setTimeout(()=>toast(`Logro: ${a.t}${tier}${more}`,a.big&&ST.name?`¡Enhorabuena, ${ST.name}! ${a.d}.`:`${a.d}.`),700)}
+function achBox(){const D=achDefs(),pts=D.reduce((s,a)=>s+a.lv,0),max=D.reduce((s,a)=>s+a.goals.length,0),open=ST.achOpen||{};
+  const groups=[...new Set(D.map(a=>a.g))];
+  $("ach").innerHTML=`<h3>Logros · ${pts} de ${max}</h3>`+groups.map(g=>{const A=D.filter(a=>a.g===g),gp=A.reduce((s,a)=>s+a.lv,0),gm=A.reduce((s,a)=>s+a.goals.length,0);
+    return `<details data-g="${g}"${open[g]?" open":""}><summary>${g} <span>· ${gp}/${gm}</span></summary><div class="g">`+A.map(a=>{const nx=a.goals[a.lv]||a.goals[a.goals.length-1],done=a.lv>=a.goals.length,
+      tr=a.goals.length>1&&a.lv?`<span class="tr">${TIER[a.lv-1]}</span>`:"",pr=done?"":`<div class="pb"><i style="width:${Math.min(100,100*a.v/nx)}%"></i></div><small>${Math.min(a.v,nx)}/${nx}</small>`;
+      return `<div class="a ${a.lv?"on":"off"}">${esc(a.t)}${tr}<small>${esc(a.d)}</small>${pr}</div>`}).join("")+"</div></details>"}).join("");
+  $("ach").querySelectorAll("details").forEach(d=>d.addEventListener("toggle",()=>{const o=ST.achOpen||(ST.achOpen={});o[d.dataset.g]=d.open;save()}))}
+{const _f=finish;finish=function(){
+  const v=Object.values(G.first),ok=v.filter(Boolean).length,x=SX();
+  if(G.kind==="lesson"&&v.length&&ok===v.length&&!G.hu)x.pl=1;
+  if(G.kind==="reto"&&ok===5)x.rp=1;
+  if(G.kind==="exam"&&MD.id==="efa"&&v.length&&ok/v.length>=.85)ST.ex85=1;
+  _f()}}
+// ---------- Puntos débiles por unidad (en el menú de cada módulo)
+function uStats(){const us=S.us||{},rows=MD.U.map((u,i)=>[i,u.n,...(us[i]||[0,0])]).filter(r=>r[3]>=5);
+  if(!rows.length){$("ustat").style.display="none";return}$("ustat").style.display="";
+  const w=rows.filter(r=>r[2]/r[3]<.7).sort((a,b)=>a[2]/a[3]-b[2]/b[3])[0];
+  $("ustat").innerHTML=`<h3>Tu acierto por unidad</h3><p>${w?`Donde más fallas: ${esc(w[1])} (${Math.round(100*w[2]/w[3])}%). Repasa su teoría y «Mis fallos».`:"Vas por encima del 70% en todas las unidades que has tocado."}</p>`+
+    rows.map(([i,n,a,b])=>{const p=a/b,c=p>=.85?"#1fb86a":p>=.7?"#7cc0ff":"#ff8a5b";return `<div class="r"><span>${i+1}. ${esc(n)}</span><div class="b"><i style="width:${Math.round(100*p)}%;background:${c}"></i></div><span>${Math.round(100*p)}%</span></div>`}).join("")+
+    `<p style="margin:8px 0 0;font-size:12px">Primer intento de cada pregunta en lecciones, desafíos, examen, reto y repasos.</p>`}
+{const _m=menu;menu=function(){_m();uStats()}}
+if(!ST.ach2)achCheck(true);
+"""
+R('\n$("start").addEventListener(', JS4 + '\n$("start").addEventListener(')
+R('</div>\n<button class="back" type="button" data-go="hub">Cambiar de módulo</button>','</div>\n<div id="ustat" class="chunk" style="display:none"></div>\n<button class="back" type="button" data-go="hub">Cambiar de módulo</button>')
