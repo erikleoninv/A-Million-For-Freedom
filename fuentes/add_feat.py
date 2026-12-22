@@ -118,7 +118,7 @@ function achDefs(){const L=[],tot=MODS.reduce((a,m)=>a+nLes(m),0),all=MODS.reduc
       ["Módulos",m.id+"_d",`${m.n} completado`,"Todas las lecciones del módulo",d,[n],1],["Módulos",m.id+"_c",`Corona total · ${m.n}`,"Todas las coronas del módulo",c,[u],1])});
   L.push(["Dominio","dom","Memoria de acero","Preguntas falladas que acabas dominando tras sus repasos",dom,[10,50,200]],
     ["Dominio","vac","Sin cuentas pendientes","Vacía por completo «Mis fallos» de un módulo",x.vac?1:0,[1]],
-    ...MODS.flatMap(m=>[["Dominio",m.id+"_ex",`Aprobado · ${m.n}`,"Aprueba el simulacro del módulo",EXP(m.id,"p"),[1],1],["Dominio",m.id+"_x",`Nivel experto · ${m.n}`,"Saca un 85% o más en el simulacro",EXP(m.id,"x"),[1],1]]),
+    ...MODS.flatMap(m=>[["Dominio",m.id+"_ex",`Aprobado · ${m.n}`,"Aprueba el simulacro del módulo",EXP(m.id,"p"),[1],1],m.id==="trading"?["Dominio","trading_t","Teoría dominada · Trading","Todas las lecciones de Trading con tres estrellas",Object.values(ST.m.trading.done).filter(v=>v>=3).length,[nLes(m)],1]:["Dominio",m.id+"_x",`Nivel experto · ${m.n}`,"Saca un 85% o más en el simulacro",EXP(m.id,"x"),[1],1]]),
     ["Precisión","str","En racha","Aciertos seguidos sin fallar",x.b,[10,25,50]],["Precisión","plen","Plenos","Lecciones con tres estrellas",plen,[1,10,40]],
     ["Precisión","pl","Sin ayudas","Lección perfecta sin usar pistas",x.pl?1:0,[1]],["Precisión","rp","Reto perfecto","Acierta las 5 del reto del día",x.rp?1:0,[1]],
     ["Práctica","calc","Calculadora humana","Ejercicios de cálculo resueltos bien",x.c,[10,50,150]],
@@ -142,7 +142,8 @@ function achBox(){const D=achDefs(),pts=D.reduce((s,a)=>s+a.lv,0),max=D.reduce((
   if(G.kind==="lesson"&&v.length&&ok===v.length&&!G.hu)x.pl=1;
   if(G.kind==="reto"&&ok===5)x.rp=1;
   if(G.kind==="exam"&&v.length){const e=ST.exm||(ST.exm={}),o=e[MD.id]||(e[MD.id]={});if(ok/v.length>=.7)o.p=1;if(ok/v.length>=.85)o.x=1}
-  _f()}}
+  _f();
+  if(G.kind==="exam"&&MD.id==="trading"&&v.length&&ok/v.length>=.7)$("sub").textContent+=" Esto acredita la teoría, no la rentabilidad: el siguiente paso es una cuenta demo con un plan escrito y un diario de operaciones, no el dinero real."}}
 // ---------- Puntos débiles por unidad (en el menú de cada módulo)
 function uStats(){const us=S.us||{},rows=MD.U.map((u,i)=>[i,u.n,...(us[i]||[0,0])]).filter(r=>r[3]>=5);
   if(!rows.length){$("ustat").style.display="none";return}$("ustat").style.display="";
