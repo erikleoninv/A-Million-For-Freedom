@@ -71,7 +71,7 @@ NEW = {
 ("c", "¿Sharpe de B?", (7-1)/8, "", 2, "6 / 8 = 0,75: B es mejor ajustado al riesgo."),
 ("c", "Fondo con un 8% de rentabilidad, índice del 6% y tracking error del 5%. ¿Ratio de información?", 0.4, "", 1, "(8 − 6) / 5 = 0,4."),
 ("c", "Dos fondos iguales con gastos del 0,3% y del 1,8%. Sobre 50.000 €, ¿diferencia anual de gastos?", 750, "€", 0, "50.000 × 1,5% = 750 €."),
-("c", "En 20 años, con un 6% bruto, ¿cuánto más acumula el fondo barato (5,7%) que el caro (4,2%) sobre 50.000 €?", 50000*(1.057**20-1.042**20), "€", 0, "151.520 − 113.848 ≈ 37.672 € más."),
+("c", "Inviertes 50.000 € de una vez durante 20 años en una cartera que rinde un 6% anual bruto. El fondo A cobra un 0,3% anual (neto 5,7%) y el B un 1,8% (neto 4,2%). ¿Cuánto más acumula el A?", 50000*(1.057**20-1.042**20), "€", 0, "A: 50.000 × 1,057^20 ≈ 151.520 €. B: 50.000 × 1,042^20 ≈ 113.848 €. Diferencia ≈ 37.672 €: 1,5 puntos más de comisión al año se comen un 37% de la ganancia que daría el fondo A (101.520 €)."),
 ("c", "Un fondo está en el puesto 12 de 80 de su categoría. ¿En qué percentil?", 15, "", 0, "12 / 80 = percentil 15: primer cuartil."),
 ]),
 ],
